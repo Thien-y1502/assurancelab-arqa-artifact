@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:38:21.151403+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "1607a8d38d3e824200c55b9bfd39bd07d1f83552f916d390de94172867aaaff9"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "1cbab15ce867a68222a09243a10b805a3cb0663b7fc4b98caaa5bbbc83f47761"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "99167deb03e526f26e6600e21116fe5997f75a946a11278b182ac71930196e74"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "scenario_decisions.csv",
+      "sha256": "166e4b89dec601e5cd6df61cf4122e560813f7a5f449495ef17bdbb0c61a18bb"
+    }
+  ],
+  "notes": "Observed terminal appraisal states across eight evidence modes and five decision rules."
+}

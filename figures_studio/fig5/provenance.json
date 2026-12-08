@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:40:24.977037+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "b6cfb0164cbc07938ba5e14e7d0314ece64d620857c873b348245fc1c05cad62"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "eede512f99eab71733ce6c40c660bf6881680ef11dd4ca3740774d5aeb827720"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "a979b8aee4432874dd399fe9b6d55e1a7561f4623c0c1ca4f29ba94e26fb1b65"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "integrity_and_wilson.csv",
+      "sha256": "5c3bba767c0d84e7d567f9152ceb15afbcc9c2e1291147b1d6fbd3cd35c79a9d"
+    }
+  ],
+  "notes": "Integrity filter admission counts and ARQA conditional Wilson boundary intervals."
+}

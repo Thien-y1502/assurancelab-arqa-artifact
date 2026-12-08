@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:36:44.818316+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "4c28e1cd95ab839a0914cada03f9a081dfb58d994008f8e57c6317213c6d128f"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "c877b4d94d493114c2f1b4991e66fe4776a97060971e88487be107462d5e4124"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "ee05da4e93cb37bf4a9dc7c3bc0e4500e87541d563eb8af91b7182d20df9fb37"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "topologies_and_split.csv",
+      "sha256": "6184a46f930d09e4bad41a2ba892cff5f4d714d5c47cfad7c2adae138dc28e8b"
+    }
+  ],
+  "notes": "Collection topologies (Balanced vs Fan-out) and three-assertion split-support pattern."
+}
