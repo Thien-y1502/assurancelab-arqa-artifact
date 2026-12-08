@@ -87,7 +87,7 @@ def scenario_evidence(scenario: FaultScenario, now: datetime) -> tuple[Evidence,
                 observed_at=now,
                 expires_at=now + timedelta(hours=1),
                 kind=EvidenceKind.TEST,
-                provenance="assurance-lab.fault-replay.v0.1",
+                provenance="assurancelab.fault-replay.v0.1",
                 integrity_hash=sha256_record(payload),
                 metadata={"seed": scenario.seed, "fault": scenario.fault},
             )

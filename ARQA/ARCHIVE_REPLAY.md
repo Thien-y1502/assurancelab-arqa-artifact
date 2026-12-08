@@ -4,7 +4,7 @@
 - Clean extraction: passed; manifest verification: passed.
 - Local replay from the extracted archive: exit code `0`, status
   `CONDITIONAL_PASS`.
-- Docker replay from the extracted archive: image tag `assurance-lab-arqa:final3`,
+- Docker replay from the extracted archive: image tag `assurancelab-arqa:final3`,
   `--network none`, exit code `0`, status `CONDITIONAL_PASS`.
 
 The domain-majority parity limitation remains. This is bounded harness

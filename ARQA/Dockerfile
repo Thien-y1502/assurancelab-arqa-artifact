@@ -1,7 +1,7 @@
 FROM python:3.12-slim
-WORKDIR /opt/assurance-lab
+WORKDIR /opt/assurancelab
 COPY src ./src
 COPY common.py ./common.py
 COPY ARQA ./ARQA
-ENV PYTHONPATH=/opt/assurance-lab/src:/opt/assurance-lab
+ENV PYTHONPATH=/opt/assurancelab/src:/opt/assurancelab
 CMD ["python", "ARQA/run_arqa_v3.py"]

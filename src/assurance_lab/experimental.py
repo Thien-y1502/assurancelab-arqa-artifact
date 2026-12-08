@@ -77,7 +77,7 @@ def generate_factorial_cases(replicates: int = 20, now: datetime | None = None) 
 def evaluate_factorial(cases: tuple[ExperimentalCase, ...], now: datetime) -> dict[str, object]:
     contract = ecommerce_contract()
     engine = AssuranceEngine()
-    methods: dict[str, list[DecisionState]] = {name: [] for name in ("manual-checklist", "static-crosswalk", "risk-score", "rule-match", "naive-business-threshold", "assurance-lab")}
+    methods: dict[str, list[DecisionState]] = {name: [] for name in ("manual-checklist", "static-crosswalk", "risk-score", "rule-match", "naive-business-threshold", "assurancelab")}
     oracle: list[DecisionState] = []
     rows: list[dict[str, object]] = []
     for case in cases:
@@ -88,7 +88,7 @@ def evaluate_factorial(cases: tuple[ExperimentalCase, ...], now: datetime) -> di
             "risk-score": risk_score(contract, case.evidence).state,
             "rule-match": rule_match(contract, case.evidence).state,
             "naive-business-threshold": naive_business_threshold(contract, case.evidence).state,
-            "assurance-lab": engine.evaluate(contract, case.evidence, now=now).state,
+            "assurancelab": engine.evaluate(contract, case.evidence, now=now).state,
         }
         for name, state in decisions.items():
             methods[name].append(state)

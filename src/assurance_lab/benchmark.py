@@ -55,7 +55,7 @@ def _evidence(eid: str, assertion: str, value: object, now: datetime, *, ttl_min
         observed_at=now - timedelta(minutes=1),
         expires_at=now + timedelta(minutes=ttl_minutes),
         kind=EvidenceKind.TEST,
-        provenance="assurance-lab.synthetic-v0.1",
+        provenance="assurancelab.synthetic-v0.1",
         integrity_hash=sha256_record(record),
     )
 
