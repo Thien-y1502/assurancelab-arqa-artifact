@@ -72,7 +72,7 @@
 \end{scope}
 
 % LAYER 2 (BOTTOM): COMMON-DOMAIN QUORUM AND THREE-STATE APPRAISAL
-\coordinate (L2y) at ($(L1box.south) + (0, -2.50cm)$);
+\coordinate (L2y) at ($(L1box.south) + (0, -2.75cm)$);
 
 \node[box=oiSlate, text width=4.80cm, minimum height=1.55cm] (bnd) at (in.center |- L2y) {
   \btitle{Assurance Boundary}\\[3pt]
@@ -105,11 +105,11 @@
 
 % Clean separator and right orthogonal link
 \coordinate (midY) at ($(L1box.south)!0.50!(L2box.north)$);
-\coordinate (dashEnd) at ($(sup.west |- midY) + (-0.42cm, 0)$);
+\coordinate (dashEnd) at ($(sup.west |- midY) + (-0.35cm, 0)$);
 \draw[oiSlate, dashed, line width=1.05pt] ($(L1box.west |- midY)$) -- (dashEnd);
-\node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt]
-  at ($(L1box.west |- midY)!0.50!(dashEnd)$)
-  {Domain-Identity Separation Boundary: $|D_a^+| \ge q$ does not imply $|\bigcap_a D_a^+| \ge q$};
+\node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt, text width=8.6cm]
+  at ($(L1box.west |- midY)!0.48!(dashEnd)$)
+  {Domain-Identity Separation Boundary:\\$|D_a^+| \ge q$ does not imply $|\bigcap_a D_a^+| \ge q$};
 
 \draw[oarr, oiBlue] (sup.south) -- (cut.north);
 

@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-09T01:55:21.220135+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "f0651c1db55e244d3291524367579bf620d707c230574e6e90b5c8db89544fab"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "d9850b708275b338f1b31f1e80c6eed1bfacd91fba7c80f6b14fd713a680fe2f"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "3904cb605fa88d7f48fca70a5ce00ad2e1985b62fa86ed05c813460b4e3e2a3b"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "arqa_stochastic_stress.csv",
+      "sha256": "38b1fec59ff2a52665f570a10e7444a39836d82f550b366fec399567967ce8e8"
+    }
+  ],
+  "notes": "Multi-seed telemetry dropout, bit-flip, and Byzantine equivocation veto comparison across 5 seeds."
+}

@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible common-domain intersection artifact, finite state enumeration checks, and multi-assertion evaluation tables
+Reproducible common-domain intersection artifact, 32768-state verification, and multi-seed dropout/equivocation checks
 
 ## Repository Structure
 
