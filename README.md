@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible common-domain intersection artifact, 32768-state verification, and multi-seed dropout/equivocation checks
+Reproducible IEEE manuscript artifact and Stage 5B verified figures for assurancelab-arqa-artifact.
 
 ## Repository Structure
 
