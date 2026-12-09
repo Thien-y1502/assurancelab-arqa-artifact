@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible IEEE manuscript artifact and Stage 5B verified figures for assurancelab-arqa-artifact.
+Reproducible artifact for common-domain quorum intersection verification over multi-assertion security evidence.
 
 ## Repository Structure
 

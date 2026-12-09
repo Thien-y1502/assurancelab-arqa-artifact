@@ -10,7 +10,7 @@ PAPER_DIR = Path(__file__).resolve().parents[2]
 STUDIO_DIR = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 sys.path.insert(0, str(STUDIO_DIR))
 
-from q1_figure_kit import apply_style, style_axes, export_figure, ortho_callout, OI
+from q1_figure_kit import apply_style, style_axes, place_panel_top_legend, add_clean_lateral_callout, export_figure, OI
 
 apply_style(preset="ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
 
@@ -22,8 +22,7 @@ domains = [r["domain"] for r in rows]
 bal = [int(r["balanced_sources"]) for r in rows]
 fan = [int(r["fanout_sources"]) for r in rows]
 
-fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(7.35, 3.15), gridspec_kw={"width_ratios": [1.05, 1.15]})
-fig.subplots_adjust(left=0.085, right=0.98, top=0.80, bottom=0.19, wspace=0.34)
+fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(7.55, 3.25), gridspec_kw={"width_ratios": [1.05, 1.15]}, constrained_layout=True)
 
 # Panel (a): Sources per domain (Balanced vs Fan-out)
 x = np.arange(len(domains))
@@ -44,13 +43,14 @@ ax0.set_title("(a) Recorded Collection Topologies", fontsize=9.8, fontweight="bo
 style_axes(ax0, grid="major")
 ax0.xaxis.grid(False)
 
-ortho_callout(
+add_clean_lateral_callout(
     ax0,
-    "20 correlated sources\nin single domain D0",
-    xy=(w / 2 + 0.15, 16.5),
-    xytext=(2.35, 14.5),
+    xy=(w / 2 + 0.19, 16.5),
+    xytext=(1.05, 16.5),
+    text="20 correlated sources\nin single domain $D_0$",
     color=OI["vermilion"],
-    mode="hv",
+    side="right",
+    shrinkB=5.0,
     fontsize=8.6,
 )
 
@@ -67,31 +67,35 @@ assert_names = ["Availability", "Backup", "Access"]
 for ri in range(3):
     for ci in range(len(domains)):
         v = int(mat[ri, ci])
-        lbl = "+" if v == 1 else "--"
+        lbl = "+" if v == 1 else "\u2014"
         col = "#104E3B" if v == 1 else "#6B7280"
         ax1.text(ci, ri, lbl, ha="center", va="center", fontsize=10.5, fontweight="bold" if v == 1 else "normal", color=col)
         ax1.add_patch(Rectangle((ci - 0.5, ri - 0.5), 1.0, 1.0, fill=False, edgecolor="white", linewidth=1.6))
 
 # Highlight D0 column as sole common intersection
-ax1.add_patch(Rectangle((-0.48, -0.48), 0.96, 2.96, fill=False, edgecolor=OI["blue"], linewidth=1.8))
+ax1.add_patch(Rectangle((-0.46, -0.46), 0.92, 2.92, fill=False, edgecolor=OI["blue"], linewidth=1.8, zorder=6))
 
 ax1.set_xticks(range(len(domains)))
 ax1.set_xticklabels(domains, fontsize=9.2, fontweight="bold")
 ax1.set_yticks(range(3))
 ax1.set_yticklabels(assert_names, fontsize=9.2, fontweight="bold")
-ax1.set_title("(b) Split Support Pattern (|C+| = 1 < 3)", fontsize=9.8, fontweight="bold", pad=7)
+ax1.set_title(r"(b) Split Support Pattern ($|C^+| = 1 < 3$)", fontsize=9.8, fontweight="bold", pad=7)
 ax1.tick_params(length=0)
 for spine in ax1.spines.values():
     spine.set_visible(True)
     spine.set_edgecolor("#4D4D4D")
     spine.set_linewidth(0.8)
 
-legend_handles = [
-    Patch(facecolor=OI["blue"], edgecolor="#2C3E50", linewidth=0.8, label="Balanced (15 sources; 45 records)"),
-    Patch(facecolor=OI["vermilion"], edgecolor="#2C3E50", linewidth=0.8, label="Fan-out (24 sources; 72 records)"),
-    Patch(facecolor="#DDF3EC", edgecolor=OI["blue"], linewidth=1.2, label="+ Positive domain support (D0 common)"),
+h_a = [
+    Patch(facecolor=OI["blue"], edgecolor="#2C3E50", linewidth=0.8, label="Balanced (15 sources; 45 rec.)"),
+    Patch(facecolor=OI["vermilion"], edgecolor="#2C3E50", linewidth=0.8, label="Fan-out (24 sources; 72 rec.)"),
 ]
-fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.51, 0.975), ncol=3, frameon=False, fontsize=8.6, columnspacing=1.0)
+h_b = [
+    Patch(facecolor="#DDF3EC", edgecolor="#104E3B", linewidth=0.9, label="+ Positive domain support"),
+    Patch(facecolor="none", edgecolor=OI["blue"], linewidth=1.6, label=r"Common domain $D_0$"),
+]
+place_panel_top_legend(ax0, handles=h_a, labels=[h.get_label() for h in h_a], ncol=1, title_above=True, fontsize=8.5)
+place_panel_top_legend(ax1, handles=h_b, labels=[h.get_label() for h in h_b], ncol=1, title_above=True, fontsize=8.5)
 
 out_dir = Path(__file__).resolve().parent
 overleaf_pdf = PAPER_DIR / "overleaf_package" / "fig2.pdf"

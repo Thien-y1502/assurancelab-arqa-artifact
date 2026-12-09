@@ -44,19 +44,19 @@
 ]
 
 % LAYER 1 (TOP): RECORD ADMISSION AND PER-ASSERTION DOMAIN SUPPORT
-\node[box=oiSlate, text width=4.60cm, minimum height=1.55cm] (in) at (0, 0) {
+\node[box=oiSlate, text width=4.60cm, minimum height=1.85cm] (in) at (0, 0) {
   \btitle{Submitted Reports $\mathcal{E}$}\\[3pt]
-  $e = (\mathit{id}, d, a, b, \sigma, \phi, g)$\\
+  $e = (\mathrm{id}, d, a, b, \sigma, \phi, g)$\\
   Balanced (45) or Fan-out (72)
 };
 
-\node[box=oiOrange, text width=4.85cm, minimum height=1.55cm, right=0.85cm of in] (flt) {
+\node[box=oiOrange, text width=4.85cm, minimum height=1.85cm, right=0.85cm of in] (flt) {
   \btitle{Record Admission Filter}\\[3pt]
   HMAC key verify $\land\ \mathrm{Fresh}(e)=1$\\
   Drops invalid signatures ($\mathcal{E}_{\mathrm{acc}}$)
 };
 
-\node[box=oiBlue, text width=5.15cm, minimum height=1.55cm, right=0.85cm of flt] (sup) {
+\node[box=oiBlue, text width=5.15cm, minimum height=1.85cm, right=0.85cm of flt] (sup) {
   \btitle{Assertion-Indexed Support}\\[3pt]
   Deduplicate domain $d$ per assertion $a$\\
   $D_a^+$, $D_a^-$ ($a \in \{\mathrm{avail., backup, access}\}$)
@@ -72,23 +72,23 @@
 \end{scope}
 
 % LAYER 2 (BOTTOM): COMMON-DOMAIN QUORUM AND THREE-STATE APPRAISAL
-\coordinate (L2y) at ($(L1box.south) + (0, -2.75cm)$);
+\coordinate (L2y) at ($(L1box.south) + (0, -3.25cm)$);
 
-\node[box=oiSlate, text width=4.80cm, minimum height=1.55cm] (bnd) at (in.center |- L2y) {
+\node[box=oiSlate, text width=4.80cm, minimum height=1.85cm] (bnd) at (in.center |- L2y) {
   \btitle{Assurance Boundary}\\[3pt]
   Tests domain-level intersection\\
   No probabilistic independence or\\
   hardware attestation root inferred
 };
 
-\node[box=oiGreen, text width=4.85cm, minimum height=1.55cm] (dec) at (flt.center |- L2y) {
+\node[box=oiGreen, text width=4.85cm, minimum height=1.85cm] (dec) at (flt.center |- L2y) {
   \btitle{Ordered Three-State Rule}\\[3pt]
   $|C^+| \ge q \Rightarrow \mathrm{Affirmative}$;\\
   else $|C^-| \ge q \Rightarrow \mathrm{Rejected}$;\\
   else $\mathrm{Indeterminate}$ ($q=3$)
 };
 
-\node[box=oiBlue, text width=5.15cm, minimum height=1.55cm] (cut) at (sup.center |- L2y) {
+\node[box=oiBlue, text width=5.15cm, minimum height=1.85cm] (cut) at (sup.center |- L2y) {
   \btitle{Common-Domain Intersection}\\[3pt]
   $C^+ = \bigcap_{a\in\mathcal{A}} D_a^+$,\quad $C^- = \bigcap_{a\in\mathcal{A}} D_a^-$\\
   Same $q$ domains support all $a$
@@ -105,10 +105,12 @@
 
 % Clean separator and right orthogonal link
 \coordinate (midY) at ($(L1box.south)!0.50!(L2box.north)$);
-\coordinate (dashEnd) at ($(sup.west |- midY) + (-0.35cm, 0)$);
-\draw[oiSlate, dashed, line width=1.05pt] ($(L1box.west |- midY)$) -- (dashEnd);
+\coordinate (gapL) at ($(sup.south |- midY) + (-0.25cm, 0)$);
+\coordinate (gapR) at ($(sup.south |- midY) + (0.25cm, 0)$);
+\draw[oiSlate, dashed, line width=1.05pt] ($(L1box.west |- midY)$) -- (gapL);
+\draw[oiSlate, dashed, line width=1.05pt] (gapR) -- ($(L1box.east |- midY)$);
 \node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt, text width=8.6cm]
-  at ($(L1box.west |- midY)!0.48!(dashEnd)$)
+  at ($(L1box.west |- midY)!0.50!(gapL)$)
   {Domain-Identity Separation Boundary:\\$|D_a^+| \ge q$ does not imply $|\bigcap_a D_a^+| \ge q$};
 
 \draw[oarr, oiBlue] (sup.south) -- (cut.north);
