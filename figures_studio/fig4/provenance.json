@@ -2,27 +2,31 @@
   "stem": "fig4",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:35:40.434465+00:00",
+  "generated_utc": "2026-12-13T14:23:15.786181+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig4.pdf",
-      "sha256": "bfeed140bdd02842c3c07b59663da0ff7531d748324e2ea5bcac503513991f95"
+      "sha256": "ecbcad6f5c66f9a9bbd32b99489d78b57951467f4d561b5a9cf734c2f2a78aa8"
     },
     "svg": {
       "file": "fig4.svg",
-      "sha256": "a1fc0975a8c1da9e632963d199ee5e5215c9f27fbda37009ffe0eb0357760a9b"
+      "sha256": "46b31b7dfda0a51bd3373249d68330019721090818aaceec269a20174826fbfe"
     },
     "png": {
       "file": "fig4.png",
-      "sha256": "f440d1c414e6397fa54762ce5359eb428ec7173a25cecb3ae7c0755fb232c3a5"
+      "sha256": "bb030f2ad245b69ddaa1516478c4737d318117a865d0c180487711c02538bb65"
     }
   },
   "source_csvs": [
     {
-      "path": "scenario_decisions.csv",
-      "sha256": "166e4b89dec601e5cd6df61cf4122e560813f7a5f449495ef17bdbb0c61a18bb"
+      "path": "arqa_specialization_tiers.csv",
+      "sha256": "fb85288dede48575fb1e0e6cde6fae87370cbde4a1a8ab8b6e0dfa70601da84a"
+    },
+    {
+      "path": "arqa_keybind_sybil.csv",
+      "sha256": "0ba143d36167e9d057517e33d01f9d9a3f962a026ed20980ab0dbfdeb1c6dd0f"
     }
   ],
-  "notes": "Observed terminal appraisal states across eight evidence modes and five decision rules."
+  "notes": "Specialized-domain false rejection vs tiered policies and Sybil label-splitting under verified vs spoofed correlation groups."
 }

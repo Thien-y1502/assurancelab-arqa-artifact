@@ -2,27 +2,31 @@
   "stem": "fig2",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:35:33.453987+00:00",
+  "generated_utc": "2026-12-13T09:39:33.023728+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "477dbfcbcd800c6a362d639c9514fd499fd62a5e752b5f857a6c96cd1acd1be0"
+      "sha256": "8fc3d5b411cd52334d5ae31a171e211ec1c543efc5007ee323c743a67992135c"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "0a42fad23d4258f8e76768480fd3318fb88f2ba5e878c988540e91b8a2232622"
+      "sha256": "2bceda9b747c4d06050a6c41e25c24de61f2765e06dfbf83e47ac45a30748e54"
     },
     "png": {
       "file": "fig2.png",
-      "sha256": "5a1ade90c0a961c60f6f67985162942802bfef32cecf80bf6f362aa8c4afd6d6"
+      "sha256": "7df40d269a76fcccb6673e479d60eb94fc72cb5cbf5b5870f9bec8ca87f8e0ab"
     }
   },
   "source_csvs": [
     {
       "path": "topologies_and_split.csv",
       "sha256": "6184a46f930d09e4bad41a2ba892cff5f4d714d5c47cfad7c2adae138dc28e8b"
+    },
+    {
+      "path": "primary_metrics_reconciled.csv",
+      "sha256": "28d87195b216af5f48a7109d843745dc04741c4702e7f24c5f8b4a05690d9db7"
     }
   ],
-  "notes": "Collection topologies (Balanced vs Fan-out) and three-assertion split-support pattern."
+  "notes": "Split-assertion support grammar and core multi-assertion acceptance rates across strata."
 }

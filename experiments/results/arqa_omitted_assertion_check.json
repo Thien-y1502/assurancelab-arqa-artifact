@@ -1,0 +1,9 @@
+{
+  "omitted_access_decisions": {
+    "ARQA": "Indeterminate",
+    "PerAssertDomMaj": "Indeterminate",
+    "GlobalDomMaj": "Affirmative",
+    "SourceMaj": "Affirmative",
+    "NaiveQ3": "Indeterminate"
+  }
+}

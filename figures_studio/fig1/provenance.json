@@ -1,22 +1,23 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
+  "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:35:29.913906+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "generated_utc": "2026-12-13T15:56:17.712688+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "b11eac2ff076ad5e57cf8b686e1e2ee086acbd32bcccf6a84bf27804c2b2244a"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "a168bd80925a796921880264eb94089bcae37b38db9a0947188cf64da0b356a1"
+      "sha256": "670de6917ab58bb0d18468025600dec7f4707d5210f4e07876a9b8ed9ce24e4c"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "405989d861d0be08f74105189b7e10ba7bd111f790b7db80889bbabf0d211379"
+      "sha256": "7c41721c63213e2607ca5d4270d6e4fd9a59e8a1e08b1272136a138feb3d46c6"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "b531e87435545a3a237754154154eec88dffd208167736b6e97ee29909017b39"
     }
-  }
+  },
+  "source_csvs": [],
+  "notes": "V4 IEEE legible Graphic-Rich upgrade of ARQA Architecture (PrMed >= 8.4 pt)."
 }

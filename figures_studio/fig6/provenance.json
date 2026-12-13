@@ -2,27 +2,31 @@
   "stem": "fig6",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:39:20.249798+00:00",
+  "generated_utc": "2026-12-13T09:39:42.485898+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig6.pdf",
-      "sha256": "495821a6a9bbe785ce219d69a851d3640d2eed3e703b9c625528b056aed0b240"
+      "sha256": "7f52d0a06e9fe4a87d503c4204a2fc5ee081c5ef1d6617a507eebb033826e02a"
     },
     "svg": {
       "file": "fig6.svg",
-      "sha256": "0393214379718d3dd4c411548be0e5e0936305a7e07f772885e74b3af64a12f4"
+      "sha256": "8033e4617b641a8a8572a07e2438f0e3cb5ef522084b0a8c2f0fa12bd77cf7db"
     },
     "png": {
       "file": "fig6.png",
-      "sha256": "9d34e5655fe68d5489da5adba8815f340bafbfd169dc91c8f5bffd32811c5e7d"
+      "sha256": "5942a1b7d675ecdf6b8ae2654190ba9085d177839169eaf91f01b550cb888f15"
     }
   },
   "source_csvs": [
     {
-      "path": "arqa_stochastic_stress.csv",
-      "sha256": "38b1fec59ff2a52665f570a10e7444a39836d82f550b366fec399567967ce8e8"
+      "path": "arqa_runtime_scaling.csv",
+      "sha256": "58e8248de3167e7ddbd4bf42c4d5edd835b51c1a6c02e07e9dbcbf13357c450d"
+    },
+    {
+      "path": "arqa_compliance_trace.csv",
+      "sha256": "da3437205ac03e5d709a64997bc60f8b8ac5b4bd2bfded3f972b78df20f755b7"
     }
   ],
-  "notes": "Multi-seed telemetry dropout, bit-flip, and Byzantine equivocation veto comparison across 5 seeds."
+  "notes": "Measured wall-clock latency scaling across batch sizes and 720-hour structured compliance trace replay."
 }

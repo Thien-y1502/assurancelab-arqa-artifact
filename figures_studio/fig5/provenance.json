@@ -2,27 +2,31 @@
   "stem": "fig5",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:39:13.453514+00:00",
+  "generated_utc": "2026-12-13T14:23:17.772959+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig5.pdf",
-      "sha256": "e1493578883ac8458121db9229940a25a2b2651a16d14041fb301c1ad7184f93"
+      "sha256": "503970db7b66b390cda06b3a4e8ddadc4dee4f7425ba18b4143c0d65d10f5916"
     },
     "svg": {
       "file": "fig5.svg",
-      "sha256": "16dbc42d0d6e73a4cc0e407d41a285ca3c178b04494f3a1cbdfd9d12af1fac54"
+      "sha256": "71e6ef01728db3a4709d36f17d675cb413ec4a743e83e572110c41b8815a6f6a"
     },
     "png": {
       "file": "fig5.png",
-      "sha256": "52ab28a8f3e11e01753caac6997a9aa0b7d35935d713e089d33a7a55a28a7d6a"
+      "sha256": "925c26292c7217d3f354239e1400aab3fadbcaf7f459a652dbbb0e6bec9df76c"
     }
   },
   "source_csvs": [
     {
-      "path": "integrity_and_wilson.csv",
-      "sha256": "5c3bba767c0d84e7d567f9152ceb15afbcc9c2e1291147b1d6fbd3cd35c79a9d"
+      "path": "arqa_randomized_nkqf.csv",
+      "sha256": "b4b1455bc07e979957cbcde149124ff6909ace9d86792cdca99063949bd65069"
+    },
+    {
+      "path": "arqa_stochastic_stress.csv",
+      "sha256": "10ae5fc777e991d9d788e4290aaa1bfe91fb36d29c88cbc84206d55b567419c5"
     }
   ],
-  "notes": "Integrity filter admission counts and ARQA conditional Wilson boundary intervals."
+  "notes": "Randomized adversarial (n,k,q,f) false-positive phase transition and per-assertion equivocation veto ablation."
 }

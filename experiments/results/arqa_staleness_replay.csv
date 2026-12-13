@@ -1,0 +1,13 @@
+regime,defense,aff_rate_pct,ci95_half_pct,metric_role
+stale_expired_phi0,ARQA_NoFreshGate,100.0,0.0,FalseAcceptance
+stale_expired_phi0,ARQA_FreshOnly,0.0,0.0,FalseAcceptance
+stale_expired_phi0,ARQA_FreshAndReplay,0.0,0.0,FalseAcceptance
+stale_expired_phi0,ARQA_ConflictVeto_Fresh,0.0,0.0,FalseAcceptance
+inwindow_nonce_replay,ARQA_NoFreshGate,100.0,0.0,FalseAcceptance
+inwindow_nonce_replay,ARQA_FreshOnly,100.0,0.0,FalseAcceptance
+inwindow_nonce_replay,ARQA_FreshAndReplay,0.0,0.0,FalseAcceptance
+inwindow_nonce_replay,ARQA_ConflictVeto_Fresh,0.0,0.0,FalseAcceptance
+healthy_nominal_fresh,ARQA_NoFreshGate,100.0,0.0,TrueAcceptance
+healthy_nominal_fresh,ARQA_FreshOnly,100.0,0.0,TrueAcceptance
+healthy_nominal_fresh,ARQA_FreshAndReplay,100.0,0.0,TrueAcceptance
+healthy_nominal_fresh,ARQA_ConflictVeto_Fresh,100.0,0.0,TrueAcceptance

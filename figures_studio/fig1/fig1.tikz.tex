@@ -43,55 +43,55 @@
   }
 ]
 
-% LAYER 1 (TOP): RECORD ADMISSION AND PER-ASSERTION DOMAIN SUPPORT
-\node[box=oiSlate, text width=4.60cm, minimum height=1.85cm] (in) at (0, 0) {
+% LAYER 1 (TOP): KEY-BOUND ADMISSION, GROUP BINDING, AND PER-ASSERTION SUPPORT
+\node[box=oiSlate, text width=4.65cm, minimum height=1.95cm] (in) at (0, 0) {
   \btitle{Submitted Reports $\mathcal{E}$}\\[3pt]
   $e = (\mathrm{id}, d, a, b, \sigma, \phi, g)$\\
   Balanced (45) or Fan-out (72)
 };
 
-\node[box=oiOrange, text width=4.85cm, minimum height=1.85cm, right=0.85cm of in] (flt) {
-  \btitle{Record Admission Filter}\\[3pt]
-  HMAC key verify $\land\ \mathrm{Fresh}(e)=1$\\
-  Drops invalid signatures ($\mathcal{E}_{\mathrm{acc}}$)
+\node[box=oiOrange, text width=5.05cm, minimum height=1.95cm, right=0.80cm of in] (flt) {
+  \btitle{Key-Bound \& Fresh Admission}\\[3pt]
+  $\mathrm{Verify}_{K_d}(e)=1 \land \mathrm{Fresh}(t,\mathrm{id})=1$\\
+  Optional $g$-collapse ($\mathcal{E}_{\mathrm{acc}}$)
 };
 
-\node[box=oiBlue, text width=5.15cm, minimum height=1.85cm, right=0.85cm of flt] (sup) {
-  \btitle{Assertion-Indexed Support}\\[3pt]
-  Deduplicate domain $d$ per assertion $a$\\
-  $D_a^+$, $D_a^-$ ($a \in \{\mathrm{avail., backup, access}\}$)
+\node[box=oiBlue, text width=5.20cm, minimum height=1.95cm, right=0.80cm of flt] (sup) {
+  \btitle{Assertion Support \& Veto}\\[3pt]
+  Deduplicate $d$ into $D_a^+$, $D_a^-$\\
+  Optional $E_{\mathrm{veto}} = \bigcup_a (D_a^+ \cap D_a^-)$
 };
 
 \draw[oarr, oiSlate]  (in.east)  -- (flt.west);
 \draw[oarr, oiOrange] (flt.east) -- (sup.west);
 
 \node[hdr, text=oiBlue] (L1t) at ($(in.north west) + (0, 0.42cm)$)
-  {Layer 1: Record-Level Integrity Admission and Domain Deduplication};
+  {Layer 1: Per-Domain Key Binding, Freshness Screening, and Deduplication};
 \begin{scope}[on background layer]
   \node[layerframe=oiBlue, fit=(L1t)(in)(flt)(sup)] (L1box) {};
 \end{scope}
 
 % LAYER 2 (BOTTOM): COMMON-DOMAIN QUORUM AND THREE-STATE APPRAISAL
-\coordinate (L2y) at ($(L1box.south) + (0, -3.25cm)$);
+\coordinate (L2y) at ($(L1box.south) + (0, -3.35cm)$);
 
-\node[box=oiSlate, text width=4.80cm, minimum height=1.85cm] (bnd) at (in.center |- L2y) {
+\node[box=oiSlate, text width=4.85cm, minimum height=1.95cm] (bnd) at (in.center |- L2y) {
   \btitle{Assurance Boundary}\\[3pt]
-  Tests domain-level intersection\\
-  No probabilistic independence or\\
-  hardware attestation root inferred
+  Tests label-level coherence;\\
+  requires external key custody\\
+  and verified group roots
 };
 
-\node[box=oiGreen, text width=4.85cm, minimum height=1.85cm] (dec) at (flt.center |- L2y) {
+\node[box=oiGreen, text width=5.05cm, minimum height=1.95cm] (dec) at (flt.center |- L2y) {
   \btitle{Ordered Three-State Rule}\\[3pt]
   $|C^+| \ge q \Rightarrow \mathrm{Affirmative}$;\\
   else $|C^-| \ge q \Rightarrow \mathrm{Rejected}$;\\
   else $\mathrm{Indeterminate}$ ($q=3$)
 };
 
-\node[box=oiBlue, text width=5.15cm, minimum height=1.85cm] (cut) at (sup.center |- L2y) {
-  \btitle{Common-Domain Intersection}\\[3pt]
+\node[box=oiBlue, text width=5.20cm, minimum height=1.95cm] (cut) at (sup.center |- L2y) {
+  \btitle{Common / Tiered Quorum}\\[3pt]
   $C^+ = \bigcap_{a\in\mathcal{A}} D_a^+$,\quad $C^- = \bigcap_{a\in\mathcal{A}} D_a^-$\\
-  Same $q$ domains support all $a$
+  (Or Overlap-Tiered / Role-Scoped)
 };
 
 \draw[oarr, oiBlue]  (cut.west) -- (dec.east);
@@ -109,7 +109,7 @@
 \coordinate (gapR) at ($(sup.south |- midY) + (0.25cm, 0)$);
 \draw[oiSlate, dashed, line width=1.05pt] ($(L1box.west |- midY)$) -- (gapL);
 \draw[oiSlate, dashed, line width=1.05pt] (gapR) -- ($(L1box.east |- midY)$);
-\node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt, text width=8.6cm]
+\node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt, text width=8.8cm]
   at ($(L1box.west |- midY)!0.50!(gapL)$)
   {Domain-Identity Separation Boundary:\\$|D_a^+| \ge q$ does not imply $|\bigcap_a D_a^+| \ge q$};
 
