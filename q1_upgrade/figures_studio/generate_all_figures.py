@@ -344,12 +344,12 @@ def build_fig1() -> Path:
 
     # Right Panel: ARQA Common-Domain Intersection + Ordered 3-State Appraisal
     rbox(ax, 2.58, 0.08, 4.52, 2.08, fc=OI["green_bg"], ec=OI["green"], lw=1.15, ls="--", r=0.09, zorder=1, alpha=0.55)
-    ax.text(4.84, 1.99, "Layer 2: ARQA Common-Domain Intersection & Three-State Appraisal", ha="center", va="center", fontsize=9.5, fontweight="bold", color=OI["green"], zorder=4)
+    ax.text(2.70, 1.99, "Layer 2: ARQA Intersection & Appraisal", ha="left", va="center", fontsize=9.5, fontweight="bold", color=OI["green"], zorder=4)
 
     # 2A (Right inside Layer 2): Authentic 3-Circle Venn Intersection
     rbox(ax, 4.86, 0.22, 2.14, 1.58, fc="white", ec=OI["blue"], lw=1.05, r=0.06, zorder=3)
     ax.text(5.93, 1.65, "Common-Domain Intersection", ha="center", va="center", fontsize=9.2, fontweight="bold", color=OI["blue"], zorder=5)
-    vx, vy, vr = 5.45, 0.96, 0.33
+    vx, vy, vr = 5.42, 0.96, 0.33
     ax.add_patch(Circle((vx - 0.16, vy + 0.11), vr, fc=OI["blue_bg"], ec=OI["blue"], lw=1.0, alpha=0.60, zorder=4))
     ax.add_patch(Circle((vx + 0.16, vy + 0.11), vr, fc=OI["green_bg"], ec=OI["green"], lw=1.0, alpha=0.60, zorder=4.1))
     ax.add_patch(Circle((vx, vy - 0.14), vr, fc=OI["orange_bg"], ec=OI["orange"], lw=1.0, alpha=0.60, zorder=4.2))
@@ -359,8 +359,8 @@ def build_fig1() -> Path:
     ax.text(vx + 0.19, vy + 0.31, r"$D_B^+$", fontsize=8.2, color=OI["green"], fontweight="bold", zorder=5.5)
     ax.text(vx, vy - 0.42, r"$D_C^+$", fontsize=8.2, color=OI["orange"], ha="center", fontweight="bold", zorder=5.5)
 
-    ax.text(6.46, 1.24, r"$C^+ = \bigcap_a D_a^{+\prime}$", ha="center", va="center", fontsize=9.0, fontweight="bold", color=OI["blue"], zorder=5)
-    ax.text(6.46, 0.90, r"$C^- = \bigcap_a D_a^{-\prime}$", ha="center", va="center", fontsize=9.0, fontweight="bold", color=OI["orange"], zorder=5)
+    ax.text(6.46, 1.24, r"$C^+ = \bigcap_a\, D_a^{+\prime}$", ha="center", va="center", fontsize=9.0, fontweight="bold", color=OI["blue"], zorder=5)
+    ax.text(6.46, 0.90, r"$C^- = \bigcap_a\, D_a^{-\prime}$", ha="center", va="center", fontsize=9.0, fontweight="bold", color=OI["orange"], zorder=5)
     ax.text(6.46, 0.52, "or Tiered / Role", ha="center", va="center", fontsize=8.4, color=OI["slate"], zorder=5)
 
     # 2B (Left inside Layer 2): Ordered Three-State Verdict + Traffic-Light Dots
@@ -378,12 +378,12 @@ def build_fig1() -> Path:
     ax.text(3.67, 0.33, "0.0% FC (Loghub & Docker)", ha="center", va="center", fontsize=8.3, fontweight="bold", color=OI["blue"], zorder=6)
 
     # =====================================================================
-    # STRICT ORTHOGONAL ROUTING ARROWS (ZERO DIAGONALS)
+    # STRICT ORTHOGONAL ROUTING ARROWS (ZERO DIAGONALS, ZERO TEXT CROSSING)
     # =====================================================================
     ortho_arrow(ax, [(2.32, 3.64), (2.54, 3.64)], color=OI["slate"], lw=1.25)
     ortho_arrow(ax, [(4.66, 3.64), (4.88, 3.64)], color=OI["orange"], lw=1.25)
-    # Down from 1C into Layer 2 Venn (right side)
-    ortho_arrow(ax, [(5.94, 2.84), (5.94, 1.80)], color=OI["blue"], lw=1.35)
+    # Down from 1C into Layer 2 Venn along clear right channel (x=6.42, clear of left-aligned Layer 2 title)
+    ortho_arrow(ax, [(6.42, 2.84), (6.42, 1.80)], color=OI["blue"], lw=1.35)
     # Left from Venn to Ordered 3-State Rule
     ortho_arrow(ax, [(4.86, 1.01), (4.66, 1.01)], color=OI["green"], lw=1.30)
 
