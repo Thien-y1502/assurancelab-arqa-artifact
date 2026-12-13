@@ -1,0 +1,6 @@
+method,short_label,in_model_false_acc_pct,split_false_acc_pct,coherent_true_acc_pct,two_domain_non_acc_pct
+ARQA,ARQA,0.00,0.00,100.00,100.00
+Per-assertion domain majority,Per-assert. dom. maj.,0.00,100.00,100.00,100.00
+Global domain majority,Global dom. maj.,33.33,100.00,100.00,100.00
+Source majority,Source majority,33.33,100.00,100.00,100.00
+Naive q = 3,Naive q = 3,66.67,100.00,100.00,0.00

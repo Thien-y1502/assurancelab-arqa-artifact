@@ -1,0 +1,6 @@
+q,arqa_split_assert,perassert_split_assert,arqa_two_domain,arqa_equivocation,veto_arqa_equivocation,arqa_coherent_4of5
+1,Affirmative,Affirmative,Affirmative,Affirmative,Affirmative,Affirmative
+2,Indeterminate,Affirmative,Affirmative,Affirmative,Affirmative,Affirmative
+3,Indeterminate,Affirmative,Rejected,Affirmative,Indeterminate,Affirmative
+4,Indeterminate,Indeterminate,Indeterminate,Indeterminate,Indeterminate,Affirmative
+5,Indeterminate,Indeterminate,Indeterminate,Indeterminate,Indeterminate,Indeterminate

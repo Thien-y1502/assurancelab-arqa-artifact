@@ -1,0 +1,8 @@
+stratum,accepted_records,invalid_records,numerator,denominator,rate_pct,wilson_low_pct,wilson_high_pct
+Coherent balanced,45,0,,,,,
+Coherent fan-out,72,0,,,,,
+Tamper fan-out,71,1,,,,,
+In-model false acceptance,,,0,1875,0.00,0.000,0.204
+Split false acceptance,,,0,625,0.00,0.000,0.611
+Coherent true acceptance,,,1250,1250,100.00,99.694,100.000
+Two-domain non-acceptance,,,625,625,100.00,99.389,100.000

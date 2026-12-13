@@ -1,0 +1,65 @@
+{
+  "base_image": "python:3.12-slim",
+  "base_image_id": "sha256:6b25cbe6577518889d553cdd5a5da97d259348d8f6e45b527dd731caaba27a07",
+  "cleanup_verified_zero_leftover_containers": true,
+  "containers": [
+    {
+      "bridge_ip": "172.22.0.5",
+      "container_id_short": "edde8352f929",
+      "container_name": "arqa-collector-d0",
+      "domain_id": 0,
+      "host_port": 18100,
+      "hostname": "edde8352f929"
+    },
+    {
+      "bridge_ip": "172.22.0.4",
+      "container_id_short": "dab5d50a6eb2",
+      "container_name": "arqa-collector-d1",
+      "domain_id": 1,
+      "host_port": 18101,
+      "hostname": "dab5d50a6eb2"
+    },
+    {
+      "bridge_ip": "172.22.0.3",
+      "container_id_short": "53113fe67316",
+      "container_name": "arqa-collector-d2",
+      "domain_id": 2,
+      "host_port": 18102,
+      "hostname": "53113fe67316"
+    },
+    {
+      "bridge_ip": "172.22.0.2",
+      "container_id_short": "8f556f2eb661",
+      "container_name": "arqa-collector-d3",
+      "domain_id": 3,
+      "host_port": 18103,
+      "hostname": "8f556f2eb661"
+    },
+    {
+      "bridge_ip": "172.22.0.6",
+      "container_id_short": "dad30eb40ea1",
+      "container_name": "arqa-collector-d4",
+      "domain_id": 4,
+      "host_port": 18104,
+      "hostname": "dad30eb40ea1"
+    }
+  ],
+  "docker_engine_version": "29.9.2",
+  "executed_in_real_docker": true,
+  "freshness_and_replay_gate": {
+    "hardened_clock_skew_fp": 0,
+    "hardened_nonce_replay_fp": 0,
+    "rounds": 30,
+    "unhardened_clock_skew_fp": 30,
+    "unhardened_nonce_replay_fp": 30
+  },
+  "n_containers": 5,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "quorum_q": 3,
+  "rounds_per_regime": 30,
+  "runtime_seconds": 33.11,
+  "testbed": "Live_5Collector_Docker_Quorum_Testbed",
+  "total_live_rounds": 240,
+  "total_signed_records_verified": 10800
+}

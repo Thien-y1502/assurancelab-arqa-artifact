@@ -1,0 +1,7 @@
+method,total_hours,compliant_hours,noncompliant_hours,tp,fp,tn,fn,rej_on_neg,ind_on_neg,fpr_pct,fnr_pct,precision_pct,balanced_acc_pct
+ARQA,720,552,168,552,36,132,0,83,49,21.43,0.0,93.88,89.29
+ARQA_ConflictVeto,720,552,168,552,0,168,0,83,85,0.0,0.0,100.0,100.0
+PerAssertDomMaj,720,552,168,552,83,85,0,84,1,49.4,0.0,86.93,75.3
+GlobalDomMaj,720,552,168,552,84,84,0,84,0,50.0,0.0,86.79,75.0
+SourceMaj,720,552,168,552,120,48,0,48,0,71.43,0.0,82.14,64.29
+NaiveQ3,720,552,168,552,120,48,0,48,0,71.43,0.0,82.14,64.29

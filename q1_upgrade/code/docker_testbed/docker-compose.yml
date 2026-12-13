@@ -1,0 +1,79 @@
+services:
+  collector-d0:
+    image: python:3.12-slim
+    container_name: arqa-collector-d0
+    command: ["python", "/app/collector_service.py"]
+    environment:
+      DOMAIN_ID: "0"
+      COLLECTOR_PORT: "8000"
+      DOMAIN_KEY_HEX: "100102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ports:
+      - "127.0.0.1:18100:8000"
+    volumes:
+      - ./collector_service.py:/app/collector_service.py:ro
+    networks:
+      - arqa_quorum_net
+
+  collector-d1:
+    image: python:3.12-slim
+    container_name: arqa-collector-d1
+    command: ["python", "/app/collector_service.py"]
+    environment:
+      DOMAIN_ID: "1"
+      COLLECTOR_PORT: "8000"
+      DOMAIN_KEY_HEX: "200102030405060708090a0b0c0d0e0f202122232425262728292a2b2c2d2e2f"
+    ports:
+      - "127.0.0.1:18101:8000"
+    volumes:
+      - ./collector_service.py:/app/collector_service.py:ro
+    networks:
+      - arqa_quorum_net
+
+  collector-d2:
+    image: python:3.12-slim
+    container_name: arqa-collector-d2
+    command: ["python", "/app/collector_service.py"]
+    environment:
+      DOMAIN_ID: "2"
+      COLLECTOR_PORT: "8000"
+      DOMAIN_KEY_HEX: "300102030405060708090a0b0c0d0e0f303132333435363738393a3b3c3d3e3f"
+    ports:
+      - "127.0.0.1:18102:8000"
+    volumes:
+      - ./collector_service.py:/app/collector_service.py:ro
+    networks:
+      - arqa_quorum_net
+
+  collector-d3:
+    image: python:3.12-slim
+    container_name: arqa-collector-d3
+    command: ["python", "/app/collector_service.py"]
+    environment:
+      DOMAIN_ID: "3"
+      COLLECTOR_PORT: "8000"
+      DOMAIN_KEY_HEX: "400102030405060708090a0b0c0d0e0f404142434445464748494a4b4c4d4e4f"
+    ports:
+      - "127.0.0.1:18103:8000"
+    volumes:
+      - ./collector_service.py:/app/collector_service.py:ro
+    networks:
+      - arqa_quorum_net
+
+  collector-d4:
+    image: python:3.12-slim
+    container_name: arqa-collector-d4
+    command: ["python", "/app/collector_service.py"]
+    environment:
+      DOMAIN_ID: "4"
+      COLLECTOR_PORT: "8000"
+      DOMAIN_KEY_HEX: "500102030405060708090a0b0c0d0e0f505152535455565758595a5b5c5d5e5f"
+    ports:
+      - "127.0.0.1:18104:8000"
+    volumes:
+      - ./collector_service.py:/app/collector_service.py:ro
+    networks:
+      - arqa_quorum_net
+
+networks:
+  arqa_quorum_net:
+    driver: bridge

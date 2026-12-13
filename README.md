@@ -1,18 +1,36 @@
 # ARQA: Common-Domain Quorum Coherence for Multi-Assertion Security Evidence
 
-**Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
+**Public Reproducibility Code, Real-World Telemetry Audits, Live Docker Testbed, and Publication Figure Artifact**
 
-Reproducible artifact for common-domain quorum intersection verification over multi-assertion security evidence.
+Reproducible artifact for Assertion-Reconciled Quorum Appraisal (ARQA), covering formal multi-assertion quorum benchmarks, seven-host public Loghub security audits, a live five-collector Docker container testbed, and full-width vector publication figures.
 
 ## Repository Structure
 
-- `experiments/` — Executable simulation, statistical analysis, and verification scripts along with exact CSV/JSON result tables.
-- `reproducibility/` — Archived baseline verification scripts and preserved benchmark data records (when applicable).
-- `figures_studio/` — Standalone LaTeX/TikZ (`.tikz.tex`) and Python/Matplotlib (`script.py`, `q1_figure_kit.py`) figure generators with traceable `plot_data.csv`, `provenance.json`, PDF, SVG, and 600 DPI PNG outputs.
+- `q1_upgrade/` — Full real-world empirical validation and unified publication figure pipeline:
+  - `q1_upgrade/code/run_loghub_quorum_audit.py` — Downloads and hashes seven public Loghub host logs (`OpenSSH`, `Linux`, `Apache`, `BGL`, `Windows`, `HDFS`, `Proxifier`; 14,000 chronological events) and evaluates ARQA, Conflict-Veto ARQA, and baseline quorums under clean telemetry, single-host floods, equivocation, 20% host dropout, correlated incidents, and replay/key-spoof gates.
+  - `q1_upgrade/code/docker_testbed/` — Self-contained 5-collector Docker Compose testbed (`collector_service.py`, `docker-compose.yml`, `run_docker_quorum_testbed.py`) using `python:3.12-slim` with isolated per-domain HMAC-SHA256 keys, live `docker pause` / `docker unpause` fault injection, HTTP flood/equivocation/clock-skew/replay regimes (240 live rounds, 10,800 verified records), and automatic container/network teardown.
+  - `q1_upgrade/results/` — Verified CSV and JSON result tables with SHA-256 provenance digests for Loghub, live Docker runs, and baseline synthetic benchmarks.
+  - `q1_upgrade/figures_studio/` — Unified `generate_all_figures.py` script and verified 100% vector PDFs (`fig1.pdf`–`fig7.pdf`).
+  - `q1_upgrade/SHA256SUMS.txt` — Cryptographic SHA-256 manifest covering every file under `q1_upgrade/`.
+- `experiments/` — Original controlled CPU simulation, non-circular 32,768-state oracle audit, specialization, Sybil, randomized `(n, k, q, f)`, and 720-hour compliance trace scripts and CSV/JSON outputs.
+- `figures_studio/` — Earlier standalone figure scripts and visual provenance records.
 - `requirements.txt` — Python dependencies required to execute reproducibility and plotting scripts.
-- `SHA256SUMS.txt` — Cryptographic integrity manifest for all archived files.
-- `CITATION.cff` & `.zenodo.json` — Structured citation and Zenodo archival metadata.
+- `SHA256SUMS.txt` — Cryptographic integrity manifest for baseline archived files.
+- `CITATION.cff` & `.zenodo.json` — Structured citation and archival metadata.
+
+## Reproducing the Real-World Evaluations
+
+```bash
+# Pillar 1: 7-Host Public Loghub Security Audit Quorum (14,000 events)
+python q1_upgrade/code/run_loghub_quorum_audit.py
+
+# Pillar 2: Live 5-Collector Docker Quorum Testbed (requires Docker Engine)
+python q1_upgrade/code/docker_testbed/run_docker_quorum_testbed.py
+
+# Regenerate all 7 publication-grade full-width vector figures (fig1.pdf..fig7.pdf)
+python q1_upgrade/figures_studio/generate_all_figures.py
+```
 
 ## License & Scope
 
-Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, and figure-generation pipelines required to reproduce the published manuscript results.
+Released under the [MIT License](LICENSE). This repository contains strictly the standalone academic code, benchmark data, container testbed definitions, and figure-generation pipelines required to reproduce the manuscript results.

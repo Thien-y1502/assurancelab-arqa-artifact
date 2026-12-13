@@ -1,0 +1,6 @@
+method,one_dom_bal,one_dom_fan,split_assert,two_dom_ctrl,missing_assert,tamper_fan,true_bal,true_fan
+ARQA,Rej.,Rej.,Ind.,Rej.,Ind.,Aff.,Aff.,Aff.
+Per-assertion dom. maj.,Rej.,Rej.,Aff.,Rej.,Ind.,Aff.,Aff.,Aff.
+Global dom. maj.,Rej.,Rej.,Aff.,Rej.,Aff.,Aff.,Aff.,Aff.
+Source majority,Rej.,Aff.,Aff.,Rej.,Rej.,Aff.,Aff.,Aff.
+Naive q = 3,Aff.,Aff.,Aff.,Aff.,Ind.,Aff.,Aff.,Aff.
