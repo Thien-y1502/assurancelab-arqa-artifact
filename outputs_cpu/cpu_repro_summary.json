@@ -1,0 +1,244 @@
+{
+  "repo": "14_ARQA (assurancelab-arqa-artifact)",
+  "elapsed_seconds": 1.045,
+  "exact_operator_witnesses": {
+    "clean_joint_quorum": "PASS (Affirmative, |C+|=3)",
+    "split_support_rejection": "PASS (ARQA=Indeterminate |C+|=1; PerAssertDomMaj falsely Affirmative)",
+    "single_domain_flood_immunity": "PASS (ARQA=Indeterminate |C+|=1; NaiveQ falsely Affirmative)",
+    "conflict_veto_equivocation": "PASS (ARQA_ConflictVeto vetoes d0 -> Indeterminate |C+|=2)",
+    "hmac_freshness_replay_gate": "PASS (spoof & stale dropped, replay deduplicated)"
+  },
+  "loghub_trace_rows_verified": 1200,
+  "docker_round_rows_verified": 1260,
+  "oracle_audit_keys_verified": [
+    "compliance_trace_rows",
+    "compliance_trace_summary",
+    "environment",
+    "independent_spec_agreements",
+    "keybind_sybil_rows",
+    "masks_exhaustively_verified",
+    "randomized_nkqf_rows",
+    "reconciled_primary_metrics",
+    "runtime_scaling_rows",
+    "specialization_tiers_rows",
+    "staleness_replay_rows",
+    "staleness_replay_summary",
+    "stochastic_stress_rows"
+  ],
+  "sklearn_loghub_policy_metrics": {
+    "ARQA_ConflictVeto": {
+      "n": 200,
+      "tn": 122,
+      "fp": 0,
+      "fn": 0,
+      "tp": 78,
+      "false_cert_rate": 0.0,
+      "false_cert_ci95": [
+        0.0,
+        0.030526
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ARQA": {
+      "n": 200,
+      "tn": 88,
+      "fp": 34,
+      "fn": 0,
+      "tp": 78,
+      "false_cert_rate": 0.278689,
+      "false_cert_ci95": [
+        0.206818,
+        0.36407
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.696429,
+      "recall": 1.0,
+      "f1": 0.821053
+    },
+    "PerAssertDomMaj": {
+      "n": 200,
+      "tn": 65,
+      "fp": 57,
+      "fn": 0,
+      "tp": 78,
+      "false_cert_rate": 0.467213,
+      "false_cert_ci95": [
+        0.381038,
+        0.55539
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.577778,
+      "recall": 1.0,
+      "f1": 0.732394
+    },
+    "GlobalDomMaj": {
+      "n": 200,
+      "tn": 4,
+      "fp": 118,
+      "fn": 0,
+      "tp": 78,
+      "false_cert_rate": 0.967213,
+      "false_cert_ci95": [
+        0.918724,
+        0.987177
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.397959,
+      "recall": 1.0,
+      "f1": 0.569343
+    },
+    "SourceMaj": {
+      "n": 200,
+      "tn": 23,
+      "fp": 99,
+      "fn": 0,
+      "tp": 78,
+      "false_cert_rate": 0.811475,
+      "false_cert_ci95": [
+        0.732972,
+        0.870963
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.440678,
+      "recall": 1.0,
+      "f1": 0.611765
+    },
+    "NaiveQ4": {
+      "n": 200,
+      "tn": 4,
+      "fp": 118,
+      "fn": 0,
+      "tp": 78,
+      "false_cert_rate": 0.967213,
+      "false_cert_ci95": [
+        0.918724,
+        0.987177
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.397959,
+      "recall": 1.0,
+      "f1": 0.569343
+    }
+  },
+  "sklearn_docker_policy_metrics": {
+    "ARQA_ConflictVeto": {
+      "n": 210,
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 60,
+      "false_cert_rate": 0.0,
+      "false_cert_ci95": [
+        0.0,
+        0.02497
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ARQA": {
+      "n": 210,
+      "tn": 120,
+      "fp": 30,
+      "fn": 0,
+      "tp": 60,
+      "false_cert_rate": 0.2,
+      "false_cert_ci95": [
+        0.143841,
+        0.271141
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.666667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "PerAssertDomMaj": {
+      "n": 210,
+      "tn": 90,
+      "fp": 60,
+      "fn": 0,
+      "tp": 60,
+      "false_cert_rate": 0.4,
+      "false_cert_ci95": [
+        0.325043,
+        0.479951
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.666667
+    },
+    "GlobalDomMaj": {
+      "n": 210,
+      "tn": 90,
+      "fp": 60,
+      "fn": 0,
+      "tp": 60,
+      "false_cert_rate": 0.4,
+      "false_cert_ci95": [
+        0.325043,
+        0.479951
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.666667
+    },
+    "SourceMaj": {
+      "n": 210,
+      "tn": 30,
+      "fp": 120,
+      "fn": 0,
+      "tp": 60,
+      "false_cert_rate": 0.8,
+      "false_cert_ci95": [
+        0.728859,
+        0.856159
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.333333,
+      "recall": 1.0,
+      "f1": 0.5
+    },
+    "NaiveQ3": {
+      "n": 210,
+      "tn": 30,
+      "fp": 120,
+      "fn": 0,
+      "tp": 60,
+      "false_cert_rate": 0.8,
+      "false_cert_ci95": [
+        0.728859,
+        0.856159
+      ],
+      "true_cert_rate": 1.0,
+      "precision": 0.333333,
+      "recall": 1.0,
+      "f1": 0.5
+    }
+  },
+  "sklearn_common_support_calibration": {
+    "Loghub_7host": {
+      "n_samples": 200,
+      "roc_auc_common_support": 1.0,
+      "brier_raw_fraction": 0.143061,
+      "brier_cv_logistic": 0.000169
+    },
+    "Docker_5collector": {
+      "n_samples": 210,
+      "roc_auc_common_support": 1.0,
+      "brier_raw_fraction": 0.062857,
+      "brier_cv_logistic": 2.3e-05
+    }
+  },
+  "generated_files": [
+    "outputs_cpu\\arqa_loghub_docker_audit.png",
+    "outputs_cpu\\arqa_loghub_docker_audit.pdf",
+    "outputs_cpu\\arqa_sklearn_confusion_calibration.png",
+    "outputs_cpu\\arqa_sklearn_confusion_calibration.pdf"
+  ]
+}

@@ -18,6 +18,17 @@ Reproducible artifact for Assertion-Reconciled Quorum Appraisal (ARQA), covering
 - `SHA256SUMS.txt` — Cryptographic integrity manifest for baseline archived files.
 - `CITATION.cff` & `.zenodo.json` — Structured citation and archival metadata.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+To verify the exact ARQA common-domain intersection and Conflict-Veto operators, audit all archived 7-host Loghub traces (1,200 rows) and live 5-collector Docker rounds (1,260 rows), and compute `scikit-learn` confusion/F1/ROC-AUC/Brier calibration metrics completely offline on CPU (no PyTorch, Docker Engine, or network downloads required):
+
+```bash
+pip install -r requirements_cpu.txt
+python run_sklearn_repro.py
+```
+
+Verified summary metrics and diagnostic plots are saved to `outputs_cpu/`.
+
 ## Reproducing the Real-World Evaluations
 
 ```bash
