@@ -132,7 +132,9 @@ def parse_attack_stix_snapshot(
         description = item.get("description", "")
         if not isinstance(description, str):
             raise PublicDataSchemaError("ATT&CK description must be a string")
-        techniques.append(AttackTechnique(stix_id, name, description, bool(item.get("revoked", False)), bool(item.get("x_mitre_deprecated", False)), source_url, digest))
+        revoked_flag = bool(item["revoked"]) if "revoked" in item else False
+        dep_flag = bool(item["x_mitre_deprecated"]) if "x_mitre_deprecated" in item else False
+        techniques.append(AttackTechnique(stix_id, name, description, revoked_flag, dep_flag, source_url, digest))
     return AttackStixSnapshot(source_url, digest, str(spec_version), tuple(techniques))
 
 

@@ -236,7 +236,7 @@ class QuorumSignatureSigner:
         self._local.diagnostics = diagnostics
         counts: dict[str, int] = {}
         for signature in signatures:
-            counts[signature] = counts.get(signature, 0) + 1
+            counts[signature] = (counts[signature] if signature in counts else 0) + 1
         if not counts:
             raise RuntimeError("no signer produced a signature")
         signature, count = max(counts.items(), key=lambda item: item[1])

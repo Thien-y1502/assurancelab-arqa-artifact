@@ -1,9 +1,9 @@
 # ARQA reproduction
 
 ```powershell
-python handoff\q1_execution_2026-11-03\ARQA\run_arqa.py
-python handoff\q1_execution_2026-11-03\ARQA\run_arqa_v2.py
-python handoff\q1_execution_2026-11-03\ARQA\run_arqa_v3.py
+python ARQA\run_arqa.py
+python ARQA\run_arqa_v2.py
+python ARQA\run_arqa_v3.py
 ```
 
 The first command reproduces the balanced v1 result; the second reproduces the

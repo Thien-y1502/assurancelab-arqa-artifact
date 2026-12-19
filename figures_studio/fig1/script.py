@@ -1,170 +1,234 @@
 #!/usr/bin/env python3
-"""Generate Figure 1: ARQA Common-Domain Quorum Coherence Architecture (IEEE legible scale)."""
-import sys
+"""Generate Figure 1: ARQA Common-Domain Quorum Process Flow (7.16 x 3.65 in, 0 icons, imgs=0)."""
+import csv
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+import numpy as np
 
 OUT = Path(__file__).resolve().parent
 PAPER_DIR = OUT.parents[1]
-OVERLEAF_PDF = PAPER_DIR / "overleaf_package" / "fig1.pdf"
+REPO_PDF = PAPER_DIR / "paper" / "fig1.pdf"
 
-for cand in (OUT.parent, PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"):
-    if (cand / "q1_figure_kit.py").is_file():
-        sys.path.insert(0, str(cand))
-        break
-import q1_figure_kit as qk
+P14_LOGHUB_CSV = PAPER_DIR / "q1_upgrade" / "results" / "loghub_7host_summary.csv"
+P14_DOCKER_CSV = PAPER_DIR / "q1_upgrade" / "results" / "docker_testbed_summary.csv"
 
-qk.apply_style(preset="ieee_journal", base_font=10.0, title_font=10.5, tick_font=9.5, legend_font=9.5)
-OI = qk.OI
+C = {
+    "ink": "#1A1F2B",
+    "slate": "#475569",
+    "grid": "#E2E8F0",
+    "navy": "#1D4E89",
+    "teal": "#1B7A68",
+    "teal_lt": "#ECF7F4",
+    "brick": "#B84336",
+    "brick_lt": "#FCEFEC",
+    "amber": "#B4690E",
+    "gray_bg": "#F8FAFC",
+}
+
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.serif": ["STIXGeneral", "Times New Roman", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "font.size": 9.5,
+    "axes.titlesize": 9.4,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 8.6,
+    "xtick.labelsize": 8.0,
+    "ytick.labelsize": 8.0,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "svg.fonttype": "none",
+    "axes.edgecolor": "#334155",
+    "axes.linewidth": 0.8,
+})
 
 
-def rbox(ax, x, y, w, h, fc="white", ec=OI["slate"], lw=1.05, r=0.08, ls="-", zorder=2, alpha=1.0):
+def box(ax, x, y, w, h, fc="white", ec=C["ink"], lw=0.85, ls="-", r=0.045, z=3):
     p = FancyBboxPatch(
-        (x, y), w, h, boxstyle=f"round,pad=0.0,rounding_size={r}",
-        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=zorder, alpha=alpha,
+        (x, y), w, h,
+        boxstyle=f"round,pad=0.0,rounding_size={r}",
+        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=z,
     )
     ax.add_patch(p)
     return p
 
 
-def ortho_arrow(ax, pts, color=OI["slate"], lw=1.30, ls="-", arrow=True, zorder=6):
-    xs = [p[0] for p in pts]
-    ys = [p[1] for p in pts]
-    if len(pts) > 2:
-        ax.plot(xs[:-1], ys[:-1], color=color, lw=lw, ls=ls, solid_capstyle="round", solid_joinstyle="round", zorder=zorder)
-    if arrow:
-        arr = FancyArrowPatch(
-            pts[-2], pts[-1], arrowstyle="-|>,head_length=5.0,head_width=2.9",
-            color=color, lw=lw, linestyle=ls, shrinkA=0, shrinkB=0, mutation_scale=1.0, zorder=zorder + 0.2,
-        )
-        ax.add_patch(arr)
-    else:
-        ax.plot(xs[-2:], ys[-2:], color=color, lw=lw, ls=ls, solid_capstyle="round", zorder=zorder)
+def arrow(ax, p1, p2, color=C["ink"], lw=1.0, ls="-", z=5):
+    a = FancyArrowPatch(
+        p1, p2,
+        arrowstyle="-|>,head_length=4.5,head_width=2.4",
+        color=color, lw=lw, linestyle=ls, shrinkA=0, shrinkB=0, zorder=z,
+    )
+    ax.add_patch(a)
 
 
-def draw_hmac_shield(ax, cx, cy, s=0.30, fc=OI["orange_bg"], ec=OI["orange"], zorder=5):
-    pts = [
-        (cx, cy + s * 0.94), (cx + s * 0.84, cy + s * 0.56), (cx + s * 0.78, cy - s * 0.14),
-        (cx, cy - s * 0.90), (cx - s * 0.78, cy - s * 0.14), (cx - s * 0.84, cy + s * 0.56),
+def require_file(path: Path) -> Path:
+    if not path.is_file():
+        raise FileNotFoundError(f"Required verified data file missing: {path}")
+    return path
+
+
+def main() -> None:
+    with require_file(P14_LOGHUB_CSV).open(encoding="utf-8") as fh:
+        lh_rows = {(r["scenario"], r["method"]): r for r in csv.DictReader(fh)}
+    with require_file(P14_DOCKER_CSV).open(encoding="utf-8") as fh:
+        dk_rows = {(r["regime"], r["method"]): r for r in csv.DictReader(fh)}
+
+    lh_per_fc = float(lh_rows[("clean_7host", "PerAssertDomMaj")]["false_cert_pct"])
+    lh_src_fc = float(lh_rows[("clean_7host", "SourceMaj")]["false_cert_pct"])
+    lh_nai_fc = float(lh_rows[("clean_7host", "NaiveQ4")]["false_cert_pct"])
+    dk_t4_per = float(dk_rows[("T4_flood_d0_equivocation", "PerAssertDomMaj")]["false_cert_pct"])
+    dk_t4_src = float(dk_rows[("T4_flood_d0_equivocation", "SourceMaj")]["false_cert_pct"])
+    dk_t4_nai = float(dk_rows[("T4_flood_d0_equivocation", "NaiveQ3")]["false_cert_pct"])
+
+    arqa_lh_clean = float(lh_rows[("clean_7host", "ARQA_ConflictVeto")]["false_cert_pct"])
+    arqa_lh_eq = float(lh_rows[("flood_1host_equiv", "ARQA_ConflictVeto")]["false_cert_pct"])
+    arqa_dk_t2 = float(dk_rows[("T2_split_support_live", "ARQA_ConflictVeto")]["false_cert_pct"])
+    arqa_dk_t4 = float(dk_rows[("T4_flood_d0_equivocation", "ARQA_ConflictVeto")]["false_cert_pct"])
+
+    assert abs(lh_per_fc - 24.59) < 1e-6
+    assert abs(lh_src_fc - 62.30) < 1e-6
+    assert abs(lh_nai_fc - 93.44) < 1e-6
+    assert dk_t4_per == 100.0 and dk_t4_src == 100.0 and dk_t4_nai == 100.0
+    assert arqa_lh_clean == 0.0 and arqa_lh_eq == 0.0 and arqa_dk_t2 == 0.0 and arqa_dk_t4 == 0.0
+
+    W, H = 7.16, 3.65
+    fig = plt.figure(figsize=(W, H), facecolor="white")
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+
+    ax.plot([0.16, 6.92], [3.31, 3.31], color=C["slate"], lw=1.1, zorder=2)
+    arrow(ax, (6.78, 3.31), (7.02, 3.31), color=C["slate"], lw=1.1)
+    stages = [
+        (0.68, r"$t_0$: Evidence Stream"),
+        (1.90, r"$t_1$: Key-Bound Gate"),
+        (3.38, r"$t_2$: Quorum / Intersection"),
+        (5.76, r"$t_3$: Measured False Certification"),
     ]
-    ax.add_patch(Polygon(pts, closed=True, fc=fc, ec=ec, lw=1.15, zorder=zorder))
-    ax.text(cx, cy + 0.02, "HMAC", ha="center", va="center", fontsize=7.8, fontweight="bold", color=ec, zorder=zorder + 0.2)
+    for sx, lbl in stages:
+        ax.plot([sx, sx], [3.25, 3.37], color=C["ink"], lw=1.1, zorder=4)
+        ax.text(sx, 3.50, lbl, ha="center", va="center", fontsize=8.1, fontweight="bold", color=C["ink"])
+
+    ax.plot([3.38, 3.38], [0.54, 3.22], color=C["brick"], lw=0.95, ls="--", alpha=0.50, zorder=1)
+
+    x1, w1 = 0.18, 1.02
+    x2, w2 = 1.34, 1.13
+    x3, w3 = 2.61, 1.52
+
+    # Lane A
+    box(ax, 0.10, 1.92, 6.96, 1.24, fc=C["gray_bg"], ec="#CBD5E1", lw=0.85, r=0.05, z=1)
+    ax.text(0.20, 3.03,
+            "(a) Baseline Per-Assertion / Source / Naive Quorums — Split Support & Fan-Out Cause False Certification",
+            ha="left", va="center", fontsize=8.25, fontweight="bold", color=C["brick"])
+
+    ya, ha = 2.02, 0.86
+    box(ax, x1, ya, w1, ha, fc="white", ec=C["slate"], lw=0.85)
+    ax.text(x1 + w1 / 2, ya + 0.63, "Multi-Domain", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C["ink"])
+    ax.text(x1 + w1 / 2, ya + 0.30, "Loghub 7 hosts\nDocker 5 HTTP", ha="center", va="center", fontsize=7.25, color=C["slate"], linespacing=1.3)
+
+    box(ax, x2, ya, w2, ha, fc="white", ec=C["slate"], lw=0.85)
+    ax.text(x2 + w2 / 2, ya + 0.63, "Unvetoed / Raw", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C["ink"])
+    ax.text(x2 + w2 / 2, ya + 0.30, r"Counts $s_a, N_a$ or" + "\n" + r"per-$a$ sets $D_a^+$", ha="center", va="center", fontsize=7.25, color=C["slate"], linespacing=1.3)
+
+    box(ax, x3, ya, w3, ha, fc=C["brick_lt"], ec=C["brick"], lw=0.92)
+    ax.text(x3 + w3 / 2, ya + 0.63, "Separate Thresholds", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C["brick"])
+    ax.text(x3 + w3 / 2, ya + 0.30, r"$\forall a,\,|D_a^+|\geq q$ or $s_a\geq q$" + "\n" + r"Passes even if $|C^+|=1 < q$",
+            ha="center", va="center", fontsize=7.2, color=C["ink"], linespacing=1.3)
+
+    arrow(ax, (x1 + w1, ya + ha / 2), (x2, ya + ha / 2), color=C["slate"])
+    arrow(ax, (x2 + w2, ya + ha / 2), (x3, ya + ha / 2), color=C["brick"])
+    arrow(ax, (x3 + w3, ya + ha / 2), (4.30, ya + ha / 2), color=C["brick"])
+
+    ax_a = fig.add_axes([5.24 / W, 2.13 / H, 1.72 / W, 0.69 / H])
+    ax_a.set_facecolor("white")
+    ys4 = np.arange(4)
+    vals_a = [lh_per_fc, lh_src_fc, lh_nai_fc, dk_t4_per]
+    lbls_a = ["Loghub Per-Ass.", "Loghub Source", "Loghub Naive q", "Docker T4 Flood"]
+    cols_a = [C["amber"], C["brick"], C["brick"], C["brick"]]
+    ax_a.barh(ys4, vals_a, height=0.60, color=cols_a, edgecolor=C["ink"], lw=0.45)
+    ax_a.set_xlim(0, 140)
+    ax_a.set_yticks(ys4)
+    ax_a.set_yticklabels(lbls_a, fontsize=6.9)
+    ax_a.set_xticks([0, 50, 100])
+    ax_a.set_xticklabels(["0%", "50%", "100%"], fontsize=6.8)
+    ax_a.invert_yaxis()
+    ax_a.spines["top"].set_visible(False)
+    ax_a.spines["right"].set_visible(False)
+    ax_a.grid(axis="x", linestyle=":", color=C["grid"], zorder=0)
+    ax_a.set_axisbelow(True)
+    ax_a.set_title("Baseline False Cert. (%)", fontsize=7.4, fontweight="bold", color=C["brick"], pad=2)
+    for yi, v, col in zip(ys4, vals_a, cols_a):
+        txt = f"{v:.1f}%" if v >= 99.9 else f"{v:.2f}%"
+        ax_a.text(v + 3.0, yi, txt, va="center", ha="left", fontsize=6.8, fontweight="bold", color=col)
+
+    # Lane B
+    box(ax, 0.10, 0.56, 6.96, 1.24, fc=C["teal_lt"], ec=C["teal"], lw=0.92, r=0.05, z=1)
+    ax.text(0.20, 1.67,
+            "(b) Proposed ARQA (Common-Domain Intersection + Veto) — 0.00% False Certification Across Real Benchmarks",
+            ha="left", va="center", fontsize=8.25, fontweight="bold", color=C["teal"])
+
+    yb, hb = 0.66, 0.86
+    box(ax, x1, yb, w1, hb, fc="white", ec=C["teal"], lw=0.85)
+    ax.text(x1 + w1 / 2, yb + 0.65, "Scoped Stream", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C["ink"])
+    ax.text(x1 + w1 / 2, yb + 0.30, r"$e=(\mathrm{id},d,a,b,\sigma,\phi,g)$" + "\n14k Loghub, 10.8k HTTP",
+            ha="center", va="center", fontsize=6.85, color=C["teal"], linespacing=1.3)
+
+    box(ax, x2, yb, w2, hb, fc="white", ec=C["teal"], lw=0.85)
+    ax.text(x2 + w2 / 2, yb + 0.65, "Key-Bound Gate", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C["teal"])
+    ax.text(x2 + w2 / 2, yb + 0.30, r"$\mathrm{Verify}_{K_d}(e)=1,\; \phi=1$" + "\n" + r"$\mathrm{id}\notin\mathcal{S}_{\mathrm{seen}}$; opt. $\tilde{d}=g$",
+            ha="center", va="center", fontsize=7.1, color=C["ink"], linespacing=1.3)
+
+    box(ax, x3, yb, w3, hb, fc="white", ec=C["teal"], lw=0.95)
+    ax.text(x3 + w3 / 2, yb + 0.67, "Intersection & Veto", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C["teal"])
+    ax.text(x3 + w3 / 2, yb + 0.43, r"$E_{\mathrm{veto}} = \cup_{a}\,(D_a^+ \cap D_a^-)$",
+            ha="center", va="center", fontsize=7.25, color=C["ink"])
+    ax.text(x3 + w3 / 2, yb + 0.18, r"$|C^+| = |\cap_{a}\, D_a^{+\prime}| \geq q$",
+            ha="center", va="center", fontsize=7.3, color=C["ink"])
+
+    arrow(ax, (x1 + w1, yb + hb / 2), (x2, yb + hb / 2), color=C["teal"])
+    arrow(ax, (x2 + w2, yb + hb / 2), (x3, yb + hb / 2), color=C["teal"])
+    arrow(ax, (x3 + w3, yb + hb / 2), (4.30, yb + hb / 2), color=C["teal"])
+
+    ax_b = fig.add_axes([5.24 / W, 0.77 / H, 1.72 / W, 0.69 / H])
+    ax_b.set_facecolor("white")
+    vals_b = [arqa_lh_clean, arqa_lh_eq, arqa_dk_t2, arqa_dk_t4]
+    lbls_b = ["Loghub Clean", "Loghub 1-H Eq.", "Docker T2 Split", "Docker T4 Flood"]
+    cnts_b = ["0.00% (0/61)", "0.00% (0/61)", "0.00% (0/30)", "0.00% (0/30)"]
+    ax_b.barh(ys4, vals_b, height=0.60, color=C["teal"], edgecolor=C["ink"], lw=0.45)
+    ax_b.set_xlim(0, 140)
+    ax_b.set_yticks(ys4)
+    ax_b.set_yticklabels(lbls_b, fontsize=6.9)
+    ax_b.set_xticks([0, 50, 100])
+    ax_b.set_xticklabels(["0%", "50%", "100%"], fontsize=6.8)
+    ax_b.invert_yaxis()
+    ax_b.spines["top"].set_visible(False)
+    ax_b.spines["right"].set_visible(False)
+    ax_b.grid(axis="x", linestyle=":", color=C["grid"], zorder=0)
+    ax_b.set_axisbelow(True)
+    ax_b.set_title("Conflict-Veto ARQA FC (%)", fontsize=7.4, fontweight="bold", color=C["teal"], pad=2)
+    for yi, txt in zip(ys4, cnts_b):
+        ax_b.text(5.0, yi, txt, va="center", ha="left", fontsize=6.9, fontweight="bold", color=C["teal"])
+
+    box(ax, 0.10, 0.08, 6.96, 0.38, fc="white", ec="#CBD5E1", lw=0.8, r=0.04, z=2)
+    ax.text(
+        3.58, 0.27,
+        r"Real-World Latency: Loghub median 9.1–15.2 $\mu$s/window  ·  Docker intersection 11.2–28.9 $\mu$s (<0.2% of 15.15 ms HTTP RTT)  ·  32,768/32,768 oracle parity",
+        ha="center", va="center", fontsize=6.95, color=C["slate"],
+    )
+
+    for target in (OUT / "fig1.pdf", REPO_PDF):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(target, format="pdf", bbox_inches=None)
+    fig.savefig(OUT / "fig1.svg", format="svg", bbox_inches=None)
+    plt.close(fig)
+    print("Regenerated 14_ARQA fig1.pdf (7.16 x 3.65 in)")
 
 
-# IEEE full-width near-1:1 canvas: 7.45 x 4.70 in -> ~540 pt wide -> 0.94x at 507 pt (0.98\textwidth) -> PrMed ~ 8.6 pt
-W, H = 7.45, 4.70
-fig = plt.figure(figsize=(W, H))
-ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
-ax.set_xlim(0.0, W)
-ax.set_ylim(0.0, H)
-ax.axis("off")
-
-# =====================================================================
-# LAYER 1 (TOP): Key-Bound Admission, Group Binding & Deduplication
-# =====================================================================
-rbox(ax, 0.08, 2.66, 7.29, 1.96, fc=OI["blue_bg"], ec=OI["blue"], lw=1.15, ls="--", r=0.10, zorder=1, alpha=0.55)
-ax.text(0.20, 4.46, "Layer 1: Per-Domain Key Binding, Freshness Screening, and Deduplication",
-        ha="left", va="center", fontsize=10.1, fontweight="bold", color=OI["blue"], zorder=4)
-
-# 1A: Collector Domain Nodes -> Submitted Reports E (x=0.20..2.34, w=2.14)
-rbox(ax, 0.20, 2.78, 2.14, 1.52, fc="white", ec=OI["slate"], lw=1.05, r=0.08, zorder=3)
-ax.text(1.27, 4.14, r"Submitted Reports $\mathcal{E}$", ha="center", va="center", fontsize=9.7, fontweight="bold", color=OI["slate"], zorder=5)
-for di, (dx, dcol, dbg) in enumerate([
-    (0.45, OI["blue"], OI["blue_bg"]), (0.86, OI["blue"], OI["blue_bg"]),
-    (1.27, OI["green"], OI["green_bg"]), (1.68, OI["orange"], OI["orange_bg"]),
-    (2.09, OI["purple"], OI["purple_bg"]),
-]):
-    ax.add_patch(Circle((dx, 3.68), 0.155, fc=dbg, ec=dcol, lw=1.0, zorder=5))
-    ax.text(dx, 3.68, rf"$d_{di}$", ha="center", va="center", fontsize=8.8, fontweight="bold", color=dcol, zorder=6)
-ax.text(1.27, 3.26, r"$e = (\mathrm{id}, d, a, b, \sigma, \phi, g)$", ha="center", va="center", fontsize=9.2, color=OI["black"], zorder=5)
-ax.text(1.27, 2.96, "Balanced (45) or Fan-out (72)", ha="center", va="center", fontsize=9.0, color=OI["slate"], zorder=5)
-
-# 1B: Key-Bound & Fresh Admission with HMAC Badge (x=2.58..4.86, w=2.28)
-rbox(ax, 2.58, 2.78, 2.28, 1.52, fc="white", ec=OI["orange"], lw=1.05, r=0.08, zorder=3)
-ax.text(3.72, 4.14, "Key-Bound & Fresh Admission", ha="center", va="center", fontsize=9.7, fontweight="bold", color=OI["orange"], zorder=5)
-draw_hmac_shield(ax, 2.98, 3.55, s=0.31, fc=OI["orange_bg"], ec=OI["orange"], zorder=5)
-ax.text(4.08, 3.72, r"$\mathrm{Verify}_{K_d}(e) = 1$", ha="center", va="center", fontsize=9.4, fontweight="bold", color=OI["black"], zorder=5)
-ax.text(4.08, 3.40, r"$\mathrm{Fresh}(t, \mathrm{id}) = 1$", ha="center", va="center", fontsize=9.2, color=OI["slate"], zorder=5)
-ax.text(3.72, 2.96, r"Optional $g$-collapse ($\mathcal{E}_{\mathrm{acc}}$)", ha="center", va="center", fontsize=9.2, color=OI["orange"], fontweight="bold", zorder=5)
-
-# 1C: Assertion Support & Conflict Veto (x=5.10..7.25, w=2.15)
-rbox(ax, 5.10, 2.78, 2.15, 1.52, fc="white", ec=OI["blue"], lw=1.05, r=0.08, zorder=3)
-ax.text(6.175, 4.14, "Assertion Support & Veto", ha="center", va="center", fontsize=9.7, fontweight="bold", color=OI["blue"], zorder=5)
-rbox(ax, 5.24, 3.52, 0.88, 0.36, fc=OI["green_bg"], ec=OI["green"], lw=0.85, r=0.04, zorder=5)
-ax.text(5.68, 3.70, r"$D_a^+$ (pos)", ha="center", va="center", fontsize=9.0, fontweight="bold", color=OI["green"], zorder=6)
-rbox(ax, 6.23, 3.52, 0.88, 0.36, fc=OI["orange_bg"], ec=OI["orange"], lw=0.85, r=0.04, zorder=5)
-ax.text(6.67, 3.70, r"$D_a^-$ (neg)", ha="center", va="center", fontsize=9.0, fontweight="bold", color=OI["orange"], zorder=6)
-ax.text(6.175, 3.24, r"Deduplicate $d$ per assertion $a$", ha="center", va="center", fontsize=9.0, color=OI["black"], zorder=5)
-ax.text(6.175, 2.96, r"Veto $E_{\mathrm{veto}} = \bigcup_a (D_a^+ \cap D_a^-)$", ha="center", va="center", fontsize=8.9, color=OI["purple"], fontweight="bold", zorder=5)
-
-# =====================================================================
-# DOMAIN-IDENTITY SEPARATION BOUNDARY (MID)
-# =====================================================================
-mid_y = 2.34
-ax.plot([0.08, 7.37], [mid_y, mid_y], color=OI["slate"], lw=1.05, ls="--", zorder=2)
-rbox(ax, 0.56, mid_y - 0.20, 5.20, 0.40, fc="white", ec=OI["slate"], lw=0.85, r=0.06, zorder=4)
-ax.text(3.16, mid_y, r"Domain-Identity Separation: $|D_a^+| \geq q$ does not imply $|\bigcap_a\, D_a^+| \geq q$",
-        ha="center", va="center", fontsize=9.2, fontweight="bold", color=OI["slate"], zorder=5)
-
-# =====================================================================
-# LAYER 2 (BOTTOM): Common-Domain Venn Intersection & Three-State Rule
-# =====================================================================
-rbox(ax, 0.08, 0.08, 7.29, 1.96, fc=OI["green_bg"], ec=OI["green"], lw=1.15, ls="--", r=0.10, zorder=1, alpha=0.50)
-ax.text(0.20, 0.23, "Layer 2: Cross-Assertion Common-Domain Quorum Construction and Appraisal",
-        ha="left", va="center", fontsize=10.0, fontweight="bold", color=OI["green"], zorder=4)
-
-# 2C (Right): Common / Tiered Quorum with Authentic 3-Circle Venn Diagram (x=4.96..7.25, w=2.29)
-rbox(ax, 4.96, 0.42, 2.29, 1.50, fc="white", ec=OI["blue"], lw=1.1, r=0.08, zorder=3)
-ax.text(6.105, 1.76, "Common-Domain Quorum", ha="center", va="center", fontsize=9.6, fontweight="bold", color=OI["blue"], zorder=5)
-vx, vy, vr = 5.62, 1.07, 0.34
-c1 = Circle((vx - 0.17, vy + 0.11), vr, fc=OI["blue_bg"], ec=OI["blue"], lw=1.0, alpha=0.55, zorder=4)
-c2 = Circle((vx + 0.17, vy + 0.11), vr, fc=OI["green_bg"], ec=OI["green"], lw=1.0, alpha=0.55, zorder=4.1)
-c3 = Circle((vx, vy - 0.15), vr, fc=OI["orange_bg"], ec=OI["orange"], lw=1.0, alpha=0.55, zorder=4.2)
-ax.add_patch(c1); ax.add_patch(c2); ax.add_patch(c3)
-ax.add_patch(Circle((vx, vy + 0.02), 0.135, fc=OI["green"], ec="white", lw=0.9, zorder=5.2))
-ax.text(vx, vy + 0.02, r"$C^+$", ha="center", va="center", fontsize=8.4, fontweight="bold", color="white", zorder=5.5)
-ax.text(vx - 0.35, vy + 0.32, r"$D_1^+$", fontsize=8.4, color=OI["blue"], fontweight="bold", zorder=5.5)
-ax.text(vx + 0.22, vy + 0.32, r"$D_2^+$", fontsize=8.4, color=OI["green"], fontweight="bold", zorder=5.5)
-ax.text(vx, vy - 0.42, r"$D_3^+$", fontsize=8.4, color=OI["orange"], ha="center", fontweight="bold", zorder=5.5)
-
-ax.text(6.68, 1.34, r"$C^+ = \bigcap_a\, D_a^+$", ha="center", va="center", fontsize=9.2, fontweight="bold", color=OI["blue"], zorder=5)
-ax.text(6.68, 1.00, r"$C^- = \bigcap_a\, D_a^-$", ha="center", va="center", fontsize=9.2, fontweight="bold", color=OI["orange"], zorder=5)
-ax.text(6.66, 0.66, "or Tiered / Role", ha="center", va="center", fontsize=8.8, color=OI["slate"], zorder=5)
-
-# 2B (Middle): Ordered Three-State Appraisal with 3-State Traffic-Light Indicator (x=2.48..4.72, w=2.24)
-rbox(ax, 2.48, 0.42, 2.24, 1.50, fc="white", ec=OI["green"], lw=1.1, r=0.08, zorder=3)
-ax.text(3.60, 1.76, "Ordered Three-State Rule", ha="center", va="center", fontsize=9.6, fontweight="bold", color=OI["green"], zorder=5)
-verdicts = [
-    (2.58, 1.30, 2.04, r"$|C^+| \geq q \Rightarrow$ Affirmative", OI["green_bg"], OI["green"]),
-    (2.58, 0.92, 2.04, r"$|C^-| \geq q \Rightarrow$ Rejected", OI["orange_bg"], OI["orange"]),
-    (2.58, 0.54, 2.04, r"Else $\Rightarrow$ Indeterminate ($q{=}3$)", OI["slate_bg"], OI["slate"]),
-]
-for bx, by, bw, lbl, bfc, bec in verdicts:
-    rbox(ax, bx, by, bw, 0.30, fc=bfc, ec=bec, lw=0.85, r=0.04, zorder=5)
-    ax.add_patch(Circle((bx + 0.13, by + 0.15), 0.055, fc=bec, ec="none", zorder=6))
-    ax.text(bx + 1.10, by + 0.15, lbl, ha="center", va="center", fontsize=8.9, fontweight="bold", color=bec, zorder=6)
-
-# 2A (Left): Assurance Boundary (x=0.20..2.24, w=2.04)
-rbox(ax, 0.20, 0.42, 2.04, 1.50, fc="white", ec=OI["slate"], lw=1.05, r=0.08, zorder=3)
-ax.text(1.22, 1.76, "Assurance Boundary", ha="center", va="center", fontsize=9.6, fontweight="bold", color=OI["slate"], zorder=5)
-ax.text(1.22, 1.32, "Tests label-level coherence;", ha="center", va="center", fontsize=9.1, color=OI["black"], zorder=5)
-ax.text(1.22, 1.00, "requires external key custody", ha="center", va="center", fontsize=9.1, color=OI["slate"], zorder=5)
-ax.text(1.22, 0.68, "and verified group roots", ha="center", va="center", fontsize=9.1, color=OI["slate"], zorder=5)
-
-# =====================================================================
-# STRICT ORTHOGONAL ROUTING ARROWS
-# =====================================================================
-ortho_arrow(ax, [(2.34, 3.54), (2.58, 3.54)], color=OI["slate"], lw=1.25)
-ortho_arrow(ax, [(4.86, 3.54), (5.10, 3.54)], color=OI["orange"], lw=1.25)
-ortho_arrow(ax, [(6.175, 2.78), (6.175, 1.92)], color=OI["blue"], lw=1.30)
-ortho_arrow(ax, [(4.96, 1.17), (4.72, 1.17)], color=OI["blue"], lw=1.25)
-ortho_arrow(ax, [(2.48, 1.17), (2.24, 1.17)], color=OI["green"], lw=1.25)
-
-qk.export_figure(
-    fig, OUT, "fig1", overleaf_pdf=OVERLEAF_PDF, source_csvs=[],
-    preset="ieee_journal", dpi=300,
-    notes="V4 IEEE legible Graphic-Rich upgrade of ARQA Architecture (PrMed >= 8.4 pt).",
-)
-print("Generated V4 27_J41 fig1")
+if __name__ == "__main__":
+    main()

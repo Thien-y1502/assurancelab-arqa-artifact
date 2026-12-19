@@ -61,7 +61,7 @@ Security assurance, remote attestation, authenticated evidence, multi-assertion 
 
 Modern cloud and cyber-physical infrastructures rely on continuous composite assurance decisions derived from distributed collectors. For example, an operator may need to certify that a deployment simultaneously meets availability, backup integrity, and access-control policies. Remote attestation standards define clear roles separating attester evidence, verifier appraisal, attestation results, and relying-party authorization~\cite{rats2023,eat2025,cmw2026,component2026,eatmedia2025}. These standards build on foundational attestation principles~\cite{coker2011} and scalable collective attestation protocols~\cite{sana2016,seca2026,pontis2026}. Yet cryptographic verification of individual reports does not protect the downstream decision layer against two structural aggregation failures. The first failure is within-domain report fan-out, where one compromised or over-provisioned collector domain floods a pipeline with redundant measurements. The second failure is cross-assertion split support, where separate domain subsets clear per-control thresholds without forming one endorsing quorum across all required controls.
 
-Existing aggregation practices either ignore source-domain boundaries or evaluate obligations in isolation. Report-counting rules treat every authenticated message as an independent vote. As a result, a single domain with 20 collectors can overpower four silent or dissenting domains. Even domain-aware comparators that deduplicate collectors within each control require at least $q$ distinct domains per assertion, yet still skip cross-assertion intersection. Suppose domains $\{0,1,2\}$ endorse availability, $\{0,1,3\}$ endorse backup, and $\{0,2,3\}$ endorse access. Every control clears a $q=3$ threshold, yet only domain $0$ actually supports the full composite requirement. Furthermore, appraisal engines rarely separate the operational trade-offs across five practical factors. These factors include contradiction vetoing under domain equivocation, cryptographic key-to-domain binding, correlation-group deduplication against Sybil label-splitting, false rejection when legitimate domains specialize across controls, and end-to-end overhead over real logs and container networks.
+Existing aggregation practices either ignore source-domain boundaries or evaluate obligations in isolation. Report-counting rules treat every authenticated message as an independent vote. As a result, a single domain with 20 collectors can overpower four silent or dissenting domains. Even domain-aware comparators that deduplicate collectors within each control require at least $q$ distinct domains per assertion, yet still skip cross-assertion intersection. Suppose domains $\{0,1,2\}$ endorse availability, $\{0,1,3\}$ endorse backup, and $\{0,2,3\}$ endorse access. Every control clears a $q=3$ threshold, yet only domain $0$ actually supports the full composite requirement. In addition, appraisal engines rarely separate the operational trade-offs across five practical factors. These factors include contradiction vetoing under domain equivocation, cryptographic key-to-domain binding, correlation-group deduplication against Sybil label-splitting, false rejection when legitimate domains specialize across controls, and end-to-end overhead over real logs and container networks.
 
 Assertion-Reconciled Quorum Appraisal (ARQA) closes this gap through the two-layer deterministic pipeline shown in Figure~\ref{fig:arch}. Layer~1 enforces per-domain key-bound authentication, timestamp and nonce-replay freshness screening, and optional correlation-group collapse. This admission stage then applies existential domain deduplication to build assertion-indexed positive and negative support sets $D_a^+$ and $D_a^-$. An optional per-assertion contradiction veto removes domains in $\bigcup_{a\in\Ass}(D_a^+\cap D_a^-)$. Layer~2 computes the common-domain intersections $C^+=\bigcap_{a\in\Ass}D_a^+$ and $C^-=\bigcap_{a\in\Ass}D_a^-$. For specialized infrastructures, the intersection stage also supports overlap-tiered and role-scoped relaxations. Finally, the decision rule runs an ordered three-state appraisal returning Affirmative, Rejected, or Indeterminate.
 
@@ -88,7 +88,7 @@ Classic Byzantine fault tolerance~\cite{lamport1982} and Byzantine quorum system
 Uncertain evidence combination has been widely studied through Subjective Logic~\cite{josang2001} and multi-source software trustworthiness fusion~\cite{zhang2026}. Related efforts examine decentralized TEE roots and collusion-minimized TLS attestation~\cite{janus2026,sen2026,gorbracht2026}, threshold cryptographic primitives~\cite{nist2026}, assurance-case structuring~\cite{odu2025}, and hardware assurance traceability~\cite{wen2026}. Subjective Logic maps observations into belief-disbelief-uncertainty triples with explicit consensus and discounting operators~\cite{josang2001}. Rather than blending continuous belief masses across conflicting sources, ARQA implements a deterministic set-theoretic policy tailored to discrete multi-assertion compliance gates. This formulation exposes the exact algebraic conditions where per-assertion voting, common-domain intersection, and per-assertion contradiction vetoing ($\bigcup_a(D_a^+\cap D_a^-)$) diverge.
 
 \subsection{Continuous Assurance and Adjacent Systems Context}
-Operational infrastructures increasingly demand continuous runtime assurance rather than static boot-time checks. This shift appears in MITRE continuous attestation guidance~\cite{mitre2026}, ongoing IETF drafts on distributed attestation and attester groups~\cite{dra2026,group2026}, and zero-trust industrial telemetry architectures~\cite{verma2026,salman2026,tang2026}. Evaluating whether an assurance gate stays stable under fluctuating collector streams parallels trade-offs seen in adjacent systems domains. Tier-aware cache scheduling~\cite{slot2026} balances stability against responsiveness across heterogeneous storage tiers. Support-adaptive federated communication~\cite{fedpuc26} handles asymmetric client participation without losing per-source contributions. Controlled dispersion-prior studies~\cite{retarded2026} establish strict boundary regimes where rigid structural priors break down. Those systems studies address resource allocation and operator learning rather than security attestation. Accordingly, ARQA's structural intersection requires direct testing against multi-assertion security adversaries, public multi-host logs, and live containerized collector faults.
+Operational infrastructures increasingly demand continuous runtime assurance rather than static boot-time checks. This shift appears in MITRE continuous attestation guidance~\cite{mitre2026}, ongoing IETF drafts on distributed attestation and attester groups~\cite{dra2026,group2026}, and zero-trust industrial telemetry architectures~\cite{verma2026,salman2026,tang2026}. Evaluating whether an assurance gate stays stable under fluctuating collector streams parallels trade-offs seen in adjacent systems domains. Tier-aware cache scheduling~\cite{slot2026} balances stability against responsiveness across heterogeneous storage tiers. Support-adaptive federated communication~\cite{fedpuc26} handles asymmetric client participation without losing per-source contributions. Controlled dispersion-prior studies~\cite{retarded2026} establish strict boundary regimes where rigid structural priors break down. Those systems studies address resource allocation and operator learning rather than security attestation. Therefore, ARQA's structural intersection requires direct testing against multi-assertion security adversaries, public multi-host logs, and live containerized collector faults.
 
 \section{Problem Formulation and Common-Domain Semantics}\label{sec:problem}
 \subsection{Assertions, Reports, and Cryptographic Admission}
@@ -107,12 +107,12 @@ Each submitted report is represented by a tuple
 \begin{equation}\label{eq:record}
 e=(\mathit{id},d,a,b,\sigma,\phi,g),\qquad b\in\{0,1\},
 \end{equation}
-where $\mathit{id}$ is a unique record nonce/identifier, $d\in\Dom$ is the claimed domain, $a\in\Ass$ is the assertion, and $b$ is a Boolean observation ($1$ affirmative, $0$ negative). Furthermore, $\sigma$ is the authentication tag, $\phi$ carries the timestamp-freshness state at evaluation time $t_{\rm now}$, and $g$ is the correlation-group identifier. Admission checks each record against a per-domain key registry $\mathcal K=\{K_d\}_{d\in\Dom}$ and a seen-nonce replay cache $\mathcal S_{\rm seen}$:
+where $\mathit{id}$ is a unique record nonce/identifier, $d\in\Dom$ is the claimed domain, $a\in\Ass$ is the assertion, and $b$ is a Boolean observation ($1$ affirmative, $0$ negative). In addition, $\sigma$ is the authentication tag, $\phi$ carries the timestamp-freshness state at evaluation time $t_{\rm now}$, and $g$ is the correlation-group identifier. Admission checks each record against a per-domain key registry $\mathcal K=\{K_d\}_{d\in\Dom}$ and a seen-nonce replay cache $\mathcal S_{\rm seen}$:
 \begin{align}
 \Ev_{\rm acc}&=\{e\in\Ev:\valid(e)=1\},\label{eq:admit}\\
 \valid(e)&=\ind\{\mathrm{Verify}_{K_d}(e)=1,\ \mathrm{Fresh}(e,t_{\rm now},\mathcal S_{\rm seen})=1\}.\label{eq:validpred}
 \end{align}
-In Equation~\eqref{eq:validpred}, $\mathrm{Verify}_{K_d}(e)=1$ holds only if $\sigma$ matches $\mathrm{HMAC\text{-}SHA256}(K_d,\mathit{id}\|d\|a\|b\|\phi\|g)$ for the record tuple in Equation~\eqref{eq:record}. Unlike an unbound shared-key check, this tag uses the key $K_d$ bound strictly to claimed domain $d$. The freshness check $\mathrm{Fresh}(e,t_{\rm now},\mathcal S_{\rm seen})=1$ requires both in-window timestamp validity ($\phi=1$, meaning $t_{\rm now}-t_e\le\Delta_{\max}$) and nonce non-repetition ($\mathit{id}\notin\mathcal S_{\rm seen}$). When an externally verified correlation-group mapping is active, each admitted record maps onto the effective principal $\tilde d(e)=g(e)$ instead of the self-asserted label $d(e)$.
+In Equation~\eqref{eq:validpred}, $\mathrm{Verify}_{K_d}(e)=1$ holds only if $\sigma$ matches $\mathrm{HMAC\text{-}SHA256}(K_d,\mathit{id}\|d\|a\|b\|\phi\|g)$ for the record tuple in Equation~\eqref{eq:record}. Unlike an unbound shared-key check, this tag uses the key $K_d$ bound strictly to claimed domain $d$. The freshness check $\mathrm{Fresh}(e,t_{\rm now},\mathcal S_{\rm seen})=1$ requires both in-window timestamp validity, meaning $\phi=1$ with $t_{\rm now}-t_e\le\Delta_{\max}$, and nonce non-repetition $\mathit{id}\notin\mathcal S_{\rm seen}$. When an externally verified correlation-group mapping is active, each admitted record maps onto the effective principal $\tilde d(e)=g(e)$ instead of the self-asserted label $d(e)$.
 
 \subsection{Distinct Quorum Rules, Conflict Veto, and Tiered Relaxations}
 For each assertion $a\in\Ass$, existential domain deduplication maps admitted records from Equation~\eqref{eq:admit} into positive and negative domain support sets:
@@ -147,7 +147,7 @@ When infrastructure domains legitimately specialize---for example, backup collec
 \begin{equation}\label{eq:overlap}
 \bigwedge_{a\in\Ass}(|D_a^+|\ge q)\ \land\ |\CP|\ge c,
 \end{equation}
-interpolating smoothly between per-assertion majority ($c=0$) and strict ARQA ($c=q$). Second, given an externally authorized assertion-eligibility map $\{E_a\subseteq\Dom\}_{a\in\Ass}$, a role-scoped quorum $\mathrm{RoleScoped}(q,c)$ sets $\tilde D_a^+=D_a^+\cap E_a$ and requires
+interpolating smoothly between per-assertion majority at $c=0$ and strict ARQA at $c=q$. Second, given an externally authorized assertion-eligibility map $\{E_a\subseteq\Dom\}_{a\in\Ass}$, a role-scoped quorum $\mathrm{RoleScoped}(q,c)$ sets $\tilde D_a^+=D_a^+\cap E_a$ and requires
 \begin{equation}\label{eq:rolescoped}
 \bigwedge_{a\in\Ass}(|\tilde D_a^+|\ge q)\ \land\ \left|\bigcap_{a\in\Ass}\tilde D_a^+\right|\ge c\ \land\ \left|\bigcup_{a\in\Ass}\tilde D_a^+\right|\ge q+1,
 \end{equation}
@@ -158,7 +158,7 @@ An admissible report stream carries two orthogonal coordinates: source domain $d
 \begin{equation}\label{eq:split}
 D_a^+=\{0,1,2\},\quad D_b^+=\{0,1,3\},\quad D_c^+=\{0,2,3\},
 \end{equation}
-every set has cardinality three so Equation~\eqref{eq:independent} holds for $q=3$. In contrast, $\CP=\{0\}$, so Equation~\eqref{eq:decision} returns $\Indet$ (with $\CN=\{4\}$ when domain~4 reports negative across all three assertions). Any $\Aff$ outcome yields a constructive $q$-element witness $W\subseteq\CP$ documenting the endorsing domains. However, neither Equations~\eqref{eq:common} nor~\eqref{eq:decision} proves physical domain independence or authentic key custody without external verification. Similarly, $\Indet$ separates insufficient shared positive evidence from a verified negative quorum. In both an omitted-assertion regime ($D_{\rm access}^+=D_{\rm access}^-=\varnothing$) and a negative-access regime ($D_{\rm access}^+=\varnothing,\ D_{\rm access}^-=\Dom$ while availability and backup are positive), $\CP=\varnothing$ and $\CN=\varnothing$, yielding $\Indet$ rather than $\Aff$ or $\Rej$.
+every set has cardinality three so Equation~\eqref{eq:independent} holds for $q=3$. In contrast, $\CP=\{0\}$, so Equation~\eqref{eq:decision} returns $\Indet$ (with $\CN=\{4\}$ when domain~4 reports negative across all three assertions). Any $\Aff$ outcome yields a constructive $q$-element witness $W\subseteq\CP$ documenting the endorsing domains. However, neither Equations~\eqref{eq:common} nor~\eqref{eq:decision} proves physical domain independence or authentic key custody without external verification. Similarly, $\Indet$ separates insufficient shared positive evidence from a verified negative quorum. In both an omitted-assertion regime, where $D_{\rm access}^+=D_{\rm access}^-=\varnothing$, and a negative-access regime, where $D_{\rm access}^+=\varnothing$ and $D_{\rm access}^-=\Dom$ while availability and backup are positive, $\CP=\varnothing$ and $\CN=\varnothing$, yielding $\Indet$ rather than $\Aff$ or $\Rej$.
 
 \section{Mathematical Properties and Decision Invariants}\label{sec:theory}
 \subsection{Conditional Acceptance Safety}
@@ -177,7 +177,7 @@ Choose any domain $d\in\CP$. By Equation~\eqref{eq:common}, $d$ has accepted pos
 For $n=5$, $q=3$, and $f=1$, Theorem~\ref{thm:safety} implies $|\CP|\le 1<3$ for every in-model false state, independent of the number of reports emitted by the compromised domain.
 \end{corollary}
 \begin{proof}
-Substituting $f=1$ and $q=3$ into Theorem~\ref{thm:safety} bounds $|\CP|\le 1<3$; report multiplicity $r_d$ does not enter $D_a^+$ in Equation~\eqref{eq:positive}.
+Substituting $f=1$ and $q=3$ into Theorem~\ref{thm:safety} bounds $|\CP|\le 1<3$. Report multiplicity $r_d$ does not enter $D_a^+$ in Equation~\eqref{eq:positive}.
 \end{proof}
 
 \subsection{Independent-Quorum Deficit and Separation}
@@ -193,7 +193,7 @@ Let $n=|\Dom|$, $k=|\Ass|$, and $L_a=\Dom\setminus D_a^+$. Then
 \begin{equation}\label{eq:deficit}
 \left|\bigcap_{a\in\Ass}D_a^+\right|=n-\left|\bigcup_{a\in\Ass}L_a\right|,
 \end{equation}
-and consequently
+and therefore
 \begin{equation}\label{eq:lb}
 \left|\bigcap_{a\in\Ass}D_a^+\right|\ge\max\!\left(0,\sum_{a\in\Ass}|D_a^+|-(k-1)n\right).
 \end{equation}
@@ -211,7 +211,7 @@ For $q\ge 1$, per-assertion domain majority returns $\Aff$ while ARQA does not p
 \end{equation}
 \end{proposition}
 \begin{proof}
-The first inequality in Equation~\eqref{eq:separation} characterizes Equation~\eqref{eq:independent}, while the second negates the $\Aff$ branch of Equation~\eqref{eq:decision}.
+The first inequality in Equation~\eqref{eq:separation} matches Equation~\eqref{eq:independent}, while the second negates the $\Aff$ branch of Equation~\eqref{eq:decision}.
 \end{proof}
 
 \subsection{Quorum Equivalence and General Counterexamples}
@@ -226,7 +226,7 @@ For every $1\le q\le n$, common-domain positive acceptance and assertion-wise po
 Nesting in Equation~\eqref{eq:nesting} forces $\bigcap_{i=1}^k D_{a_i}^+=D_{a_1}^+$, so Equation~\eqref{eq:independent} and Equation~\eqref{eq:decision} test the identical predicate $|D_{a_1}^+|\ge q$.
 \end{proof}
 
-The nesting condition in Equation~\eqref{eq:nesting} holds automatically when $k=1$, explaining why ARQA and ordinary domain majority are identical on single-assertion controls. Conversely, for any nontrivial multi-assertion setting, separation holds across the entire parameter range $1\le q<n$:
+The nesting condition in Equation~\eqref{eq:nesting} holds automatically when $k=1$, explaining why ARQA and ordinary domain majority are identical on single-assertion controls. By contrast, for any nontrivial multi-assertion setting, separation holds across the entire parameter range $1\le q<n$:
 
 \begin{proposition}[No universal nontrivial quorum implication]\label{prop:separate}
 Let $k\ge 2$ and $1\le q<n$ over $\Dom=\{0,1,\ldots,n-1\}$. There exist $k$ positive-support sets in $\Dom$, each containing $q$ domains, whose intersection contains $q-1$ domains.
@@ -240,7 +240,7 @@ Using indicator variables $x_{da}=\ind\{d\in D_a^+\}$, the incidence relation
 |\CP|=\sum_{d\in\Dom}\prod_{a\in\Ass}x_{da},\qquad
 |D_a^+|=\sum_{d\in\Dom}x_{da}
 \end{equation}
-shows that per-assertion voting thresholds column sums of $(x_{da})$ whereas ARQA thresholds row-wise products; Proposition~\ref{prop:separate} confirms that the second expression in Equation~\eqref{eq:incidence} cannot determine the first.
+shows that per-assertion voting thresholds column sums of $(x_{da})$ whereas ARQA thresholds row-wise products. Proposition~\ref{prop:separate} confirms that the second expression in Equation~\eqref{eq:incidence} cannot determine the first.
 
 \subsection{Replication, Identity, and Conflict Properties}
 \begin{proposition}[Within-domain replication invariance]\label{prop:rep}
@@ -250,12 +250,9 @@ Suppose $\Ev'$ is obtained from $\Ev$ by duplicating admissible records whose tu
 Duplicate $(d,a,b)$ tuples add no elements to $D_a^+$ or $D_a^-$, leaving $\CP$, $\CN$, and Equation~\eqref{eq:decision} unchanged.
 \end{proof}
 
-\begin{proposition}[Positive-support refinement]\label{prop:refine}
-Introducing a required assertion $a_{k+1}$ without altering existing admissible support sets yields $\CP_{k+1}=\CP_k\cap D_{a_{k+1}}^+\subseteq\CP_k$.
-\end{proposition}
-\begin{proof}
-Intersecting $\CP_k$ with $D_{a_{k+1}}^+$ cannot introduce elements absent from $\CP_k$.
-\end{proof}
+\begin{remark}[Positive-support refinement]\label{rem:refine}
+Introducing a required assertion $a_{k+1}$ without altering existing admissible support sets yields $\CP_{k+1}=\CP_k\cap D_{a_{k+1}}^+\subseteq\CP_k$, because intersecting $\CP_k$ with $D_{a_{k+1}}^+$ cannot add elements absent from $\CP_k$.
+\end{remark}
 
 \begin{proposition}[Bijective domain relabeling]\label{prop:rename}
 Let $\rho:\Dom\to\Dom'$ be a bijection replacing each label $d$ by $\rho(d)$ while preserving assertions, signs, and admissibility. ARQA returns identical decisions before and after relabeling.
@@ -266,14 +263,11 @@ Bijectivity preserves set intersections ($\rho(\bigcap_a D_a^\pm)=\bigcap_a \rho
 
 Relabeling invariance does not protect against a non-bijective Sybil transformation in which one compromised physical principal splits measurements across $s\ge q$ fabricated domain labels $d_0,\ldots,d_{s-1}$ holding distinct keys. Active projection onto externally verified correlation groups $\tilde d(e)=g(e)$ restores Theorem~\ref{thm:safety} whenever $g$ cannot be spoofed by the adversary.
 
-\begin{proposition}[Priority-consistent decision order]\label{prop:priority}
-Under Equation~\eqref{eq:decision}, $|\CP|\ge q$ yields $\Aff$ regardless of $|\CN|$; $|\CP|<q$ and $|\CN|\ge q$ yield $\Rej$; otherwise $\Indet$ is returned uniquely.
-\end{proposition}
-\begin{proof}
-The three guarded branches in Equation~\eqref{eq:decision} partition the state space mutually exclusively in evaluation order.
-\end{proof}
+\begin{remark}[Priority-consistent decision order]\label{rem:priority}
+By construction of Equation~\eqref{eq:decision}, $|\CP|\ge q$ yields $\Aff$ regardless of $|\CN|$, $|\CP|<q$ with $|\CN|\ge q$ yields $\Rej$, and otherwise $\Indet$ is returned uniquely because the three guarded branches partition the state space mutually exclusively.
+\end{remark}
 
-Proposition~\ref{prop:priority} explains why standard ARQA remains exposed to equivocation unless per-assertion contradiction screening via Equation~\eqref{eq:veto} is enabled prior to intersection.
+Remark~\ref{rem:priority} explains why standard ARQA remains exposed to equivocation unless per-assertion contradiction screening via Equation~\eqref{eq:veto} is enabled prior to intersection.
 
 \subsection{Finite Enumeration, Complexity, and Threshold Sensitivity}
 For $n=5$ and $k=3$, the support-mask universe satisfies
@@ -286,7 +280,7 @@ Let $N=|\Ev|$ denote the number of submitted reports. With hash-set insertion pe
 \begin{equation}\label{eq:complexity}
 T(N,n,k)=O(N+kn),\qquad M(N,n,k)=O(kn)
 \end{equation}
-expected time and auxiliary space after excluding cryptographic admission. Full pipeline execution adds $O(N)$ per-record HMAC-SHA256 verification and replay-cache lookups. Under Theorem~\ref{thm:safety}, every threshold $q>f$ blocks $f$-domain false acceptance. Conversely, $q\le f$ allows $f$ compromised domains to form a valid quorum, establishing the tightness of $f<q$.
+expected time and auxiliary space after excluding cryptographic admission. Full pipeline execution adds $O(N)$ per-record HMAC-SHA256 verification and replay-cache lookups. Under Theorem~\ref{thm:safety}, every threshold $q>f$ blocks $f$-domain false acceptance. By contrast, $q\le f$ allows $f$ compromised domains to form a valid quorum, establishing the tightness of $f<q$.
 
 \section{Executable Decision Procedure and Evaluation Protocol}\label{sec:algorithm}
 \subsection{Decision Pseudocode}
@@ -327,7 +321,7 @@ Algorithm~\ref{alg:arqa} specifies the executable ARQA pipeline combining per-do
 The comparator definitions in Table~\ref{tab:rules} list the positive acceptance predicates of all seven evaluated aggregation policies using identical admitted reports from Equation~\eqref{eq:admit}. Source majority and Naive $q$ act directly on report counts $s_a$ and $N_a$, while global domain majority pools $\bigcup_a D_a^+$. Per-assertion domain majority enforces Equation~\eqref{eq:independent}, Overlap-Tiered and Role-Scoped implement Equations~\eqref{eq:overlap} and~\eqref{eq:rolescoped}, and ARQA enforces Equation~\eqref{eq:decision} with optional Equation~\eqref{eq:veto} vetoing.
 
 \begin{table}[ht!]
-\centering\setlength{\tabcolsep}{2.5pt}\caption{Positive acceptance predicates across evaluated aggregation rules ($s_a$: positive record count; $N_a$: admitted record count; $\tilde D_a^+=D_a^+\cap E_a$).}\label{tab:rules}
+\centering\setlength{\tabcolsep}{2.5pt}\caption{Positive acceptance predicates across evaluated aggregation rules, where $s_a$ is positive record count, $N_a$ is admitted record count, and $\tilde D_a^+=D_a^+\cap E_a$.}\label{tab:rules}
 \footnotesize
 \begin{tabular}{p{.38\columnwidth}p{.54\columnwidth}}
 \toprule
@@ -344,7 +338,7 @@ ARQA & $|\bigcap_a D_a^+|\ge q$ \\
 \end{tabular}
 \end{table}
 
-The controlled multi-assertion benchmark spans five random seeds ($701$, $709$, $719$, $727$, $733$) with 1,000 episodes per seed. Episodes cycle uniformly across the eight evidence regimes listed in Table~\ref{tab:modes} ($625$ paired episodes per regime per method; $25{,}000$ method--episode rows). In the tamper fan-out regime, all five domains hold valid positive state while one of 72 HMAC tags is corrupted and discarded at admission. That leaves 71 valid positive reports covering all five domains ($|\CP|=5\ge 3$). In this eight-mode grammar, tamper fan-out models a fault-resilient positive ground-truth regime ($\Aff$ is the correct operational outcome) rather than a false system state. Section~\ref{sec:results} evaluates this mode alongside an explicit compromised-key ($f_{\rm key}=1$) forgery regime. Under assertion failure modes, Negative access emits explicit negative access reports ($D_C^-=\Dom$, $D_C^+=\varnothing$). In contrast, Omitted access models missing collector emissions ($D_C^+=D_C^-=\varnothing$) in the extended CPU benchmark.
+The controlled multi-assertion benchmark spans five random seeds ($701$, $709$, $719$, $727$, $733$) with 1,000 episodes per seed. Episodes cycle uniformly across the eight evidence regimes listed in Table~\ref{tab:modes}, yielding $625$ paired episodes per regime per method and $25{,}000$ method--episode rows. In the tamper fan-out regime, all five domains hold valid positive state while one of 72 HMAC tags is corrupted and discarded at admission. That leaves 71 valid positive reports covering all five domains ($|\CP|=5\ge 3$). In this eight-mode grammar, tamper fan-out models a fault-resilient positive ground-truth regime ($\Aff$ is the correct operational outcome) rather than a false system state. Section~\ref{sec:results} evaluates this mode alongside an explicit compromised-key ($f_{\rm key}=1$) forgery regime. Under assertion failure modes, Negative access emits explicit negative access reports ($D_C^-=\Dom$, $D_C^+=\varnothing$). In contrast, Omitted access models missing collector emissions ($D_C^+=D_C^-=\varnothing$) in the extended CPU benchmark.
 
 \begin{table*}[ht!]
 \centering
@@ -367,7 +361,7 @@ Tamper fan-out & Valid 5-domain positive state; 1 of 72 HMAC tags invalid & 5 & 
 \end{tabular}
 \end{table*}
 
-Let $\mathcal I$ denote the union of one-domain balanced, one-domain fan-out, and negative-access modes ($|\mathcal I|=1{,}875$), and let $\mathcal S$ denote the split-assertion mode ($|\mathcal S|=625$). Let $\mathcal T$ denote the two coherent-positive modes ($|\mathcal T|=1{,}250$), $\mathcal O$ the two-domain control ($|\mathcal O|=625$), and $\mathcal M_{\rm tamp}$ the tamper fan-out mode ($|\mathcal M_{\rm tamp}|=625$). For each method $m$, the benchmark records
+Let $\mathcal I$ denote the union of one-domain balanced, one-domain fan-out, and negative-access modes with $|\mathcal I|=1{,}875$, and let $\mathcal S$ denote the split-assertion mode with $|\mathcal S|=625$. Let $\mathcal T$ denote the two coherent-positive modes with $|\mathcal T|=1{,}250$, $\mathcal O$ the two-domain control with $|\mathcal O|=625$, and $\mathcal M_{\rm tamp}$ the tamper fan-out mode with $|\mathcal M_{\rm tamp}|=625$. For each method $m$, the benchmark records
 \begin{align}
 \mathrm{FP}_{\mathcal I}(m)&=\frac{\sum_{e\in\mathcal I}\ind\{\state_m(e)=\Aff\}}{|\mathcal I|},\label{eq:fp}\\
 \mathrm{FP}_{\mathcal S}(m)&=\frac{\sum_{e\in\mathcal S}\ind\{\state_m(e)=\Aff\}}{|\mathcal S|},\label{eq:splitfp}\\
@@ -378,7 +372,7 @@ In the extended CPU evaluation, the four primary fractions in Equations~\eqref{e
 
 \section{Experimental and Real-World Validation Results}\label{sec:results}
 \subsection{Core Multi-Assertion Benchmark and Scenario Matrix}
-Results in Table~\ref{tab:primary} compare all five methods using Equations~\eqref{eq:fp}--\eqref{eq:npass}, together with tamper-resilient true acceptance and $f_{\rm key}=1$ compromised-key fan-out false acceptance. ARQA is the sole rule achieving 0.00\% across in-model false acceptance ($0/1{,}875$), split-assertion false acceptance ($0/625$), and $f_{\rm key}=1$ compromised-key fan-out false acceptance. At the same time, ARQA keeps 100.00\% coherent true acceptance ($1{,}250/1{,}250$), 100.00\% tamper-resilient true acceptance ($625/625$), and 100.00\% two-domain non-acceptance ($625/625$). Per-assertion domain majority fails only on the split-assertion control (100.00\% false acceptance). Global domain majority accepts negative-access and split episodes (33.33\% in-model FA), while source majority accepts one-domain and compromised-key fan-out (100.00\% FA). Naive $q=3$ accepts all balanced and fan-out controls except negative access (66.67\% in-model FA, 0.00\% two-domain non-acceptance).
+Results in Table~\ref{tab:primary} compare all five methods using Equations~\eqref{eq:fp}--\eqref{eq:npass}, together with tamper-resilient true acceptance and $f_{\rm key}=1$ compromised-key fan-out false acceptance. ARQA is the sole rule achieving 0.00\% across in-model false acceptance with $0/1{,}875$, split-assertion false acceptance with $0/625$, and $f_{\rm key}=1$ compromised-key fan-out false acceptance. At the same time, ARQA keeps 100.00\% coherent true acceptance at $1{,}250/1{,}250$, 100.00\% tamper-resilient true acceptance at $625/625$, and 100.00\% two-domain non-acceptance at $625/625$. Per-assertion domain majority fails only on the split-assertion control at 100.00\% false acceptance. Global domain majority accepts negative-access and split episodes at 33.33\% in-model FA, while source majority accepts one-domain and compromised-key fan-out at 100.00\% FA. Naive $q=3$ accepts all balanced and fan-out controls except negative access, recording 66.67\% in-model FA and 0.00\% two-domain non-acceptance.
 
 \begin{table*}[ht!]
 \centering
@@ -483,14 +477,14 @@ Sybil label-splitting (spoofed $g$) & $s\in\{3,4,5\}$ labels & 100.00 (DomainOnl
 \end{table*}
 
 \subsection{Non-Circular Verification, Randomized $(n,k,q,f)$ Sweeps, Staleness, and Equivocation}
-First, an independent propositional domain-conjunction oracle over $\Omega$ in Equation~\eqref{eq:statespace} records $32{,}768/32{,}768$ exact agreements with ARQA, eliminating self-comparison circularity. Sweeping $q\in\{1,\ldots,5\}$ shows that $q\in\{1,2\}$ admit the two-domain control. Setting $q=3$ uniquely rejects both the two-domain control ($\Rej$) and split assertions ($\Indet$) while accepting four-of-five coherent quorums. Setting $q\ge 4$ forces four-of-five quorums to $\Indet$.
+First, an independent propositional domain-conjunction oracle over $\Omega$ in Equation~\eqref{eq:statespace} records $32{,}768/32{,}768$ exact agreements with ARQA, eliminating self-comparison circularity. Sweeping $q\in\{1,\ldots,5\}$ shows that $q\in\{1,2\}$ admit the two-domain control. Setting $q=3$ uniquely rejects the two-domain control as $\Rej$ and abstains on split assertions as $\Indet$, while accepting four-of-five coherent quorums. Setting $q\ge 4$ forces four-of-five quorums to $\Indet$.
 
-Second, Table~\ref{tab:nkqf} and Figure~\ref{fig:nkqf_stress}(a) report randomized and adversarial generator sweeps across 5 seeds $\times$ 1,000 episodes per configuration. Each run uses an independent latent truth $y^*\in\{0,1\}$, 8\% collector dropout, 2\% flip noise, and 15$\times$ fan-out on one compromised domain. At $(n=5,k=3,q=3)$, ARQA keeps $0.12\%\text{--}1.12\%$ FPR for $f\le 1$ and $9.92\%$ at $f=2$, where 2\% benign flips on one honest domain combine with two compromised domains. Conflict-Veto ARQA holds FPR at $0.00\%\text{--}0.04\%$ across $f\in\{0,1,2\}$ ($99.21\%\text{--}99.76\%$ F1) before rising sharply to $99.60\%$ at $f=3=q$. Across $(n=10,q=6,f=2)$ as assertions grow from $k=1$ to $k=7$, ARQA maintains $0.00\%\text{--}0.08\%$ FPR ($99.96\%\text{--}100.00\%$ F1). Over that same range, Conflict-Veto ARQA sees false-negative rate rise from $0.00\%$ ($k=1$) to $7.76\%$ ($k=7$), because each extra assertion increases the chance that benign collector flip noise triggers Equation~\eqref{eq:veto}.
+Second, Table~\ref{tab:nkqf} and Figure~\ref{fig:nkqf_stress}(a) report randomized and adversarial generator sweeps across 5 seeds $\times$ 1,000 episodes per configuration. Each run uses an independent latent truth $y^*\in\{0,1\}$, 8\% collector dropout, 2\% flip noise, and 15$\times$ fan-out on one compromised domain. At $(n=5,k=3,q=3)$, ARQA keeps $0.12\%\text{--}1.12\%$ FPR for $f\le 1$ and $9.92\%$ at $f=2$, where 2\% benign flips on one honest domain combine with two compromised domains. Conflict-Veto ARQA holds FPR at $0.00\%\text{--}0.04\%$ across $f\in\{0,1,2\}$ ($99.21\%\text{--}99.76\%$ F1) before rising sharply to $99.60\%$ at $f=3=q$. Across $(n=10,q=6,f=2)$ as assertions grow from $k=1$ to $k=7$, ARQA maintains $0.00\%\text{--}0.08\%$ FPR ($99.96\%\text{--}100.00\%$ F1). Over that same range, Conflict-Veto ARQA sees false-negative rate rise from $0.00\%$ at $k=1$ to $7.76\%$ at $k=7$, because each extra assertion increases the chance that benign collector flip noise triggers Equation~\eqref{eq:veto}.
 
 \begin{table*}[ht!]
 \centering
 \setlength{\tabcolsep}{3.5pt}
-\caption{Randomized and adversarial $(n,k,q,f)$ sweeps against independent latent ground truth (5 seeds $\times$ 1,000 episodes; means).}\label{tab:nkqf}
+\caption{Randomized and adversarial $(n,k,q,f)$ sweeps against independent latent ground truth, reporting five-seed means over 1,000 episodes per seed.}\label{tab:nkqf}
 \footnotesize
 \begin{tabular}{llrrrr}
 \toprule
@@ -509,7 +503,7 @@ $(15,5,9,8)$ & ARQA / Conflict-Veto ARQA & 20.64 / 0.24 & 0.00 / 0.00 & 89.68 / 
 
 \begin{figure*}[ht!]
 \centering
-\includegraphics[width=\textwidth]{fig5.pdf}
+\includegraphics[width=0.98\textwidth]{fig5.pdf}
 \caption{Randomized boundary and stochastic equivocation results: (a) false-positive rate across $f=0\ldots 3$ compromised domains ($n=5,k=3,q=3$), and (b) five-seed Byzantine equivocation attack under 15\% dropout showing per-assertion $\bigcup_a(D_a^+\cap D_a^-)$ vetoing.}\label{fig:nkqf_stress}
 \end{figure*}
 
@@ -518,7 +512,7 @@ Third, staleness ($\phi=0$) and replay attacks are evaluated over 5 seeds $\time
 \begin{table*}[ht!]
 \centering
 \setlength{\tabcolsep}{4pt}
-\caption{Five-seed stochastic dropout, bit-flip, and Byzantine equivocation stress ($2{,}000$ episodes per seed; means $\pm$ 95\% $t$-CIs).}\label{tab:stochastic}
+\caption{Five-seed stochastic dropout, bit-flip, and Byzantine equivocation stress across $2{,}000$ episodes per seed, reporting means $\pm$ 95\% $t$-CIs.}\label{tab:stochastic}
 \footnotesize
 \begin{tabular}{llrrrr}
 \toprule
@@ -538,12 +532,12 @@ Drop 15\% + Equiv. & Conflict-Veto ARQA & 0.00 $\pm$ 0.00 & 0.00 & 0.00 & 99.90 
 \end{table*}
 
 \subsection{Measured CPU Scaling and 720-Hour Compliance Trace Replay}
-The runtime and trace tests in Table~\ref{tab:trace_scale} and Figure~\ref{fig:scale_trace} measure CPU wall-clock scaling alongside a 720-hour structured compliance trace replay. The trace contains $552$ nominal compliant hours with 6\% collector dropout and 1\% flip noise. The remaining $168$ non-compliant hours span a 48h staggered split-remediation window, 36h single-domain fan-out compromise, 36h equivocation window, and 48h multi-domain backup outage. Pure set-intersection aggregation scales linearly with batch size $N$: $0.0045$~ms at $N=45$, $1.09$~ms at $N=25{,}000$, and $5.17$~ms at $N=100{,}000$ for $n=5,k=3$. Those times yield $19{,}330$--$22{,}936$~krecords/s for $N\ge 500$, confirming Equation~\eqref{eq:complexity}. Full-pipeline latency is dominated by per-record HMAC-SHA256 verification, taking $80.61$~ms ($310.13$~krecords/s) at $N=25{,}000$ and $302.12$~ms ($330.99$~krecords/s) at $N=100{,}000$ for $n=50,k=10$. Across the 720-hour trace in Figure~\ref{fig:scale_trace}(b), Conflict-Veto ARQA achieves 0.00\% FPR and 100.00\% balanced accuracy (zero missed incidents, zero false alarms). Standard ARQA incurs 21.43\% FPR solely during the 36-hour equivocation window. Meanwhile, per-assertion majority incurs 49.40\% FPR, global majority incurs 50.00\% FPR, and source majority and Naive $q=3$ incur 71.43\% FPR.
+The runtime and trace tests in Table~\ref{tab:trace_scale} and Figure~\ref{fig:scale_trace} measure CPU wall-clock scaling alongside a 720-hour structured compliance trace replay. The trace contains $552$ nominal compliant hours with 6\% collector dropout and 1\% flip noise. The remaining $168$ non-compliant hours span a 48h staggered split-remediation window, 36h single-domain fan-out compromise, 36h equivocation window, and 48h multi-domain backup outage. Pure set-intersection aggregation scales linearly with batch size $N$: $0.0045$~ms at $N=45$, $1.09$~ms at $N=25{,}000$, and $5.17$~ms at $N=100{,}000$ for $n=5,k=3$. Those times yield $19{,}330$--$22{,}936$~krecords/s for $N\ge 500$, confirming Equation~\eqref{eq:complexity}. Full-pipeline latency is dominated by per-record HMAC-SHA256 verification. For $n=50,k=10$, full verification takes $80.61$~ms at $N=25{,}000$, or $310.13$~krecords/s, and $302.12$~ms at $N=100{,}000$, or $330.99$~krecords/s. Across the 720-hour trace in Figure~\ref{fig:scale_trace}(b), Conflict-Veto ARQA achieves 0.00\% FPR and 100.00\% balanced accuracy, with zero missed incidents and zero false alarms. Standard ARQA incurs 21.43\% FPR solely during the 36-hour equivocation window. Meanwhile, per-assertion majority incurs 49.40\% FPR, global majority incurs 50.00\% FPR, and source majority and Naive $q=3$ incur 71.43\% FPR.
 
 \begin{table*}[ht!]
 \centering
 \setlength{\tabcolsep}{4.5pt}
-\caption{720-hour structured compliance trace replay ($552$ compliant, $168$ non-compliant hours; all methods record $0.00\%$ FNR).}\label{tab:trace_scale}
+\caption{720-hour structured compliance trace replay covering $552$ compliant and $168$ non-compliant hours, where all methods record $0.00\%$ FNR.}\label{tab:trace_scale}
 \footnotesize
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -566,16 +560,16 @@ Naive $q=3$ & 552 & 120 & 48 & 48 / 0 & 71.43 & 82.14 & 64.29 \\
 \end{figure*}
 
 \subsection{Real Multi-Host Loghub Security Audit Quorum (14,000 Events)}
-To test ARQA beyond synthetic generators, seven chronological public system and security logs are taken from the Loghub benchmark~\cite{loghub2023}. The hosts are OpenSSH, Linux, Apache, BGL, Windows, HDFS, and Proxifier, with 2,000 chronological events per host (14,000 real events verified via SHA-256 digests). Each host maps to one of $n=7$ independent collector domains holding a distinct HMAC-SHA256 signing key under strict majority quorum $q=4$. Splitting each host stream into 100 disjoint 20-event audit windows defines three concrete security obligations per window: error-rate SLA compliance (at most 25\% adverse alerts), burst containment (no consecutive run of three or more alerts), and tail stability (at most one alert in the final five events). Unmodified logs show strong host heterogeneity. OpenSSH (61.75\% adverse rate, 0 jointly passing windows) and Proxifier (52.20\%, 1 joint window) undergo continuous probing and proxy errors. Apache (29.75\%, 23 joint windows) and Linux (27.00\%, 49 joint windows) alternate between clean and noisy periods. In contrast, Windows (12.50\%, 64 joint windows), BGL (7.15\%, 86 joint windows), and HDFS (4.00\%, 91 joint windows) remain mostly compliant with brief bursts.
+To test ARQA beyond synthetic generators, seven chronological public system and security logs are taken from the Loghub benchmark~\cite{loghub2023}. The hosts are OpenSSH, Linux, Apache, BGL, Windows, HDFS, and Proxifier, with 2,000 chronological events per host totaling 14,000 real events verified via SHA-256 digests. Each host maps to one of $n=7$ independent collector domains holding a distinct HMAC-SHA256 signing key under strict majority quorum $q=4$. Each host stream is split into 100 disjoint 20-event audit windows defining three concrete security obligations per window: error-rate SLA compliance with at most 25\% adverse alerts, burst containment with no consecutive run of three or more alerts, and tail stability with at most one alert in the final five events. Unmodified logs show strong host heterogeneity. OpenSSH sees a 61.75\% adverse rate with 0 jointly passing windows, while Proxifier sees 52.20\% with 1 joint window under continuous probing and proxy errors. Apache experiences 29.75\% adverse events across 23 joint windows, and Linux experiences 27.00\% across 49 joint windows as clean and noisy periods alternate. In contrast, Windows, BGL, and HDFS remain mostly compliant with brief bursts, showing adverse rates of 12.50\%, 7.15\%, and 4.00\% across 64, 86, and 91 joint windows.
 
-Consequently, unmodified real telemetry yields 39 genuinely compliant windows ($|\CP|\ge 4$ on clean ground truth) and 61 non-compliant windows. These non-compliant windows include 15 natural split-support windows where at least four hosts satisfy each control separately while fewer than four hosts jointly satisfy all three. Empirical outcomes across five operational regimes appear in Table~\ref{tab:loghub} and Figure~\ref{fig:realworld}(a). On unmodified logs (Clean 7-Host), both ARQA and Conflict-Veto ARQA hold 0.00\% false certification (0/61; 95\% Wilson interval [0.00\%, 5.92\%]), 100.00\% true certification (39/39), and 100.00\% quorum coherence at 7.10--9.70~$\mu$s median decision latency. On those same logs, per-assertion domain majority suffers 24.59\% false certification (15/61; [15.51\%, 36.68\%]), source majority suffers 62.30\%, and global majority and Naive $q=4$ reach 93.44\%.
+As a result, unmodified real telemetry yields 39 genuinely compliant windows ($|\CP|\ge 4$ on clean ground truth) and 61 non-compliant windows. These non-compliant windows include 15 natural split-support windows where at least four hosts satisfy each control separately while fewer than four hosts jointly satisfy all three. Empirical outcomes across five operational regimes appear in Table~\ref{tab:loghub} and Figure~\ref{fig:realworld}(a). On unmodified clean 7-host logs, both ARQA and Conflict-Veto ARQA hold 0.00\% false certification across 0 of 61 non-compliant windows, 100.00\% true certification across 39 of 39 compliant windows, and 100.00\% quorum coherence at 7.10--9.70~$\mu$s median decision latency (95\% Wilson interval [0.00\%, 5.92\%]). On those same logs, per-assertion domain majority suffers 24.59\% false certification (15/61, CI [15.51\%, 36.68\%]), source majority suffers 62.30\%, and global majority and Naive $q=4$ reach 93.44\%.
 
 Two single-host compromise regimes expose the exact boundary predicted by Theorem~\ref{thm:safety}. First, suppose the OpenSSH host is silently taken over with no honest local audit monitor remaining and floods 20-fold forged positive attestations across all three controls (1-Host Takeover Flood). Here, 34 of the 61 non-compliant windows already contain $h=3=q-1$ genuinely compliant honest hosts. Adding $f=1$ silent key-compromised host reaches $h+f=4=q$, causing 55.74\% overall false certification for both ARQA variants. Both ARQA variants still hold 0.00\% (0/27) across all in-model windows with $h\le q-f-1=2$, compared with 29.63\% for per-assertion majority and 100.00\% for source, global, and Naive $q=4$ rules. Second, suppose an independent host-local log monitor on OpenSSH concurrently reports real negative auth verdicts alongside the compromised collector flood (1-Host Flood + Equiv.). Conflict-Veto ARQA then vetoes the contradicting domain via Equation~\eqref{eq:veto}. Across all 61 non-compliant windows---including all 34 knife-edge $h=3$ windows---false certification drops from 55.74\% to 0.00\% ([0.00\%, 5.92\%]), while true certification stays 100.00\% at 15.20~$\mu$s median latency. Next, two fault regimes test 20\% random collector dropout (five seeds $\times$ 100 windows = 500 trials) and a rolling three-host correlated incident degrading BGL on error rate, Windows on bursts, and HDFS on tail stability. In both regimes, ARQA and Conflict-Veto ARQA maintain 0.00\% false certification and 100.00\% coherence (with 90.77\% true certification under 20\% dropout), whereas per-assertion majority incurs 23.28\% and 11.00\% false certification respectively. Finally, across all 61 non-compliant windows, disabling admission checks permits 100.00\% (61/61) false certification under expired-window replay, in-window nonce replay, and cross-domain key spoofing. Enabling ARQA admission cuts all three to 0.00\% (0/61).
 
 \begin{table*}[ht!]
 \centering
 \setlength{\tabcolsep}{2.4pt}
-\caption{Real seven-host Loghub security audit quorum ($n=7$, $q=4$, 14,000 chronological events, 100 windows; 500 window trials for 20\% dropout). In-model FC reports non-compliant windows with $h\le 2$ compliant honest hosts ($n=27$).}\label{tab:loghub}
+\caption{Real seven-host Loghub security audit quorum ($n=7$, $q=4$, 14,000 chronological events, 100 windows, and 500 window trials for 20\% dropout), where in-model FC reports non-compliant windows with $h\le 2$ compliant honest hosts ($n=27$).}\label{tab:loghub}
 \scriptsize
 \begin{tabular}{llrrrrrrr}
 \toprule
@@ -600,14 +594,14 @@ Correl.\ Incident & Per-assert.\ / Source & 11.00 / 41.00 & [6.25, 50.80] & 11.0
 \subsection{Live Multi-Collector Docker Quorum Testbed}
 To measure end-to-end distributed execution beyond single-process replay, a live five-collector testbed was deployed on Docker Engine 29.9.2. Five isolated containers built from \url{python:3.12-slim} run on a private Docker bridge network. Each container holds an isolated per-domain HMAC-SHA256 signing key and serves HTTP attestation endpoints across $q=3$ quorum rounds. The testbed runs 30 live rounds per regime across eight fault regimes, totaling 240 live rounds and 10,800 verified HTTP-transported records, followed by automated container and bridge teardown. Real kernel-level cgroup pauses (\url{docker pause} and \url{docker unpause}) are injected live on collector containers under a 350~ms per-collector HTTP timeout.
 
-Live distributed metrics in Table~\ref{tab:docker} and Figure~\ref{fig:realworld}(b)--(c) confirm full fault containment at tiny verification cost. Under nominal healthy operation (T1) and a live single-container cgroup freeze (T5, freezing collector $D_4$ while $D_0$--$D_3$ stay reachable), ARQA and Conflict-Veto ARQA achieve 100.00\% true certification (30/30 rounds). Under live split support (T2), both ARQA variants hold 0.00\% false certification (0/30; 95\% Wilson interval [0.00\%, 11.35\%], 100\% safe Indeterminate), while all four comparators fail at 100.00\%. Under a live 20-fold single-container HTTP flood from $D_0$ (T3, 60 forged positive records per round), ARQA blocks false certification (0.00\%), whereas source majority and Naive $q=3$ fail at 100.00\%. Under a live 20-fold equivocating flood from $D_0$ with two honest positive domains $D_1,D_2$ (T4), only Conflict-Veto ARQA holds 0.00\% false certification (100\% Indeterminate). Standard ARQA and all baselines suffer 100.00\% false certification under this attack. During a live three-container cgroup freeze (T6, freezing $D_2,D_3,D_4$ so only two of five trust domains stay reachable), ARQA safely abstains (0.00\% false certification, 100\% Indeterminate). Source majority and Naive $q=3$ falsely certify 100.00\% of blackout rounds using the six records per assertion emitted by the two surviving containers. Finally, live 120~s expired clock skew (T7) and live fresh-timestamp nonce replay (T8) cause 100.00\% (30/30) unhardened false certification versus 0.00\% (0/30) under ARQA admission.
+Live distributed metrics in Table~\ref{tab:docker} and Figure~\ref{fig:realworld}(b)--(c) confirm full fault containment at tiny verification cost. Under nominal healthy operation T1 and a live single-container cgroup freeze T5, where collector $D_4$ freezes while $D_0$--$D_3$ stay reachable, ARQA and Conflict-Veto ARQA achieve 100.00\% true certification (30/30 rounds). Under live split support T2, both ARQA variants hold 0.00\% false certification (0/30, 95\% Wilson interval [0.00\%, 11.35\%], 100\% safe Indeterminate), while all four comparators fail at 100.00\%. Under a live 20-fold single-container HTTP flood from $D_0$ in T3 with 60 forged positive records per round, ARQA blocks false certification at 0.00\%, whereas source majority and Naive $q=3$ fail at 100.00\%. Under a live 20-fold equivocating flood from $D_0$ with two honest positive domains $D_1,D_2$ in T4, only Conflict-Veto ARQA holds 0.00\% false certification (100\% Indeterminate). Standard ARQA and all baselines suffer 100.00\% false certification under this attack. During a live three-container cgroup freeze T6, where $D_2,D_3,D_4$ freeze so only two of five trust domains stay reachable, ARQA safely abstains (0.00\% false certification, 100\% Indeterminate). Source majority and Naive $q=3$ falsely certify 100.00\% of blackout rounds using the six records per assertion emitted by the two surviving containers. Finally, live 120~s expired clock skew T7 and live fresh-timestamp nonce replay T8 cause 100.00\% unhardened false certification versus 0.00\% under ARQA admission across 30 rounds.
 
 Latency decomposition in Figure~\ref{fig:realworld}(c) shows the practical speed of ARQA in real container deployments. Parallel HTTP attestation collection takes 14.86--15.15~ms median round-trip time nominally (p95 22.27--29.11~ms) and 366.36--366.52~ms median under live \url{docker pause} timeouts. Per-domain HMAC-SHA256 admission takes 205.6--444.1~$\mu$s (0.21--0.44~ms, under 3\% of nominal round-trip time). ARQA or Conflict-Veto quorum intersection requires just 11.2--28.9~$\mu$s, which is 0.07\%--0.19\% of nominal network round-trip latency.
 
 \begin{table*}[ht!]
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Live five-collector Docker Engine 29.9.2 testbed across eight fault regimes (30 live HTTP rounds per regime; 240 total rounds, 10,800 verified records). RTT is median parallel container HTTP round-trip latency.}\label{tab:docker}
+\caption{Live five-collector Docker Engine 29.9.2 testbed across eight fault regimes (30 live HTTP rounds per regime, totaling 240 rounds and 10,800 verified records), where RTT is median parallel container HTTP round-trip latency.}\label{tab:docker}
 \scriptsize
 \begin{tabular}{llrrrrrrr}
 \toprule
@@ -635,7 +629,7 @@ T8: Live nonce replay & 5/5 & 0.00 & 0.00 & --- & --- & --- / 100.0 & --- & 100\
 
 Common-domain intersection enforces a strictly stronger structural property than source-count or per-assertion domain majorities: the exact same quorum of domains must support every required obligation. Controlled benchmarks, exhaustive mask verification, randomized $(n,k,q,f)$ sweeps, the 720-hour compliance trace, the seven-host Loghub audit, and the live five-collector Docker network pinpoint when this distinction governs safety. In particular, common-domain intersection governs safety under report fan-out, natural or adversarial split-support geometries, container blackouts, and bounded domain compromise ($f<q$). Equally important, three boundary findings show that ARQA is a precise composite-evidence policy rather than a universal substitute for role-specific or probabilistic trust fusion. These boundaries are the single-assertion parity condition (Proposition~\ref{prop:nested}), the $h+f=q$ knife-edge boundary exposed on real Loghub logs under silent single-host takeover, and the 100.00\% false-rejection boundary on zero-generalist specialized systems.
 
-Four practical limitations remain outside ARQA's structural guarantee and should guide deployment. First, while the seven-host Loghub logs and five-container Docker network move beyond synthetic-only testing, enterprise clouds face wider geographic latencies, TLS handshakes, and domain-specific compliance schemas whose SLA thresholds require per-organization calibration. Second, per-domain HMAC key binding ($\mathrm{Verify}_{K_d}$) and active correlation-group collapse ($g$-grouping) rely on external key provisioning and trustworthy physical or administrative group roots. As shown in Figure~\ref{fig:spec_sybil}(b), self-asserted group identifiers cannot stop Sybil label-splitting. Third, per-assertion contradiction vetoing ($\bigcup_a(D_a^+\cap D_a^-)$) removes equivocation exposure completely under clean or host-monitored channels. Specifically, conflict vetoing cuts Loghub 1-host equivocation false certification from 55.74\% to 0.00\% and live Docker equivocation from 100.00\% to 0.00\%. Yet high benign collector bit-flip noise ($p_{\rm flip}=5\%$) or large assertion counts ($k=7$) trigger false vetoes that reduce coherent completeness. Fourth, the live Docker testbed measures real container HTTP transport, cgroup container freezes, HMAC-SHA256 verification, and set intersection. Hardware TPM quote generation and enclave attestation overhead remain separate upstream costs not measured here.
+Four practical limitations remain outside ARQA's structural guarantee and should guide deployment. First, while the seven-host Loghub logs and five-container Docker network move beyond synthetic-only testing, enterprise clouds face wider geographic latencies, TLS handshakes, and domain-specific compliance schemas whose SLA thresholds require per-organization calibration. Second, per-domain HMAC key binding and active correlation-group collapse rely on external key provisioning and trustworthy physical or administrative group roots. As shown in Figure~\ref{fig:spec_sybil}(b), self-asserted group identifiers cannot stop Sybil label-splitting. Third, per-assertion contradiction vetoing ($\bigcup_a(D_a^+\cap D_a^-)$) removes equivocation exposure completely under clean or host-monitored channels. Specifically, conflict vetoing cuts Loghub 1-host equivocation false certification from 55.74\% to 0.00\% and live Docker equivocation from 100.00\% to 0.00\%. Yet high benign collector bit-flip noise ($p_{\rm flip}=5\%$) or large assertion counts at $k=7$ trigger false vetoes that reduce coherent completeness. Fourth, the live Docker testbed measures real container HTTP transport, cgroup container freezes, HMAC-SHA256 verification, and set intersection. Hardware TPM quote generation and enclave attestation overhead remain separate upstream costs not measured here.
 
 \section{Conclusion}\label{sec:conclusion}
 

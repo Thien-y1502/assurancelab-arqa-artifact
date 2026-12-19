@@ -6,11 +6,15 @@ import matplotlib.pyplot as plt
 
 PAPER_DIR = Path(__file__).resolve().parents[2]
 STUDIO_DIR = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
-sys.path.insert(0, str(STUDIO_DIR))
+if (Path(__file__).resolve().parents[1] / "q1_figure_kit.py").is_file():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+if STUDIO_DIR.is_dir():
+    sys.path.insert(0, str(STUDIO_DIR))
 
-from q1_figure_kit import apply_style, style_axes, place_panel_top_legend, add_clean_lateral_callout, export_figure, OI
+from q1_figure_kit import apply_style, style_axes, place_panel_top_legend, OI
 
 apply_style(preset="ieee_journal", base_font=10.0, title_font=10.4, tick_font=9.4, legend_font=9.1)
+plt.rcParams["savefig.bbox"] = "standard"
 
 spec_csv = PAPER_DIR / "experiments" / "results" / "arqa_specialization_tiers.csv"
 sybil_csv = PAPER_DIR / "experiments" / "results" / "arqa_keybind_sybil.csv"
@@ -30,7 +34,7 @@ syb_map = {(r["experiment"], r["param"], r["method"]): r for r in sybil_rows}
 
 fig, (ax0, ax1) = plt.subplots(
     1, 2,
-    figsize=(7.45, 3.65),
+    figsize=(7.16, 3.55),
     gridspec_kw={"width_ratios": [1.08, 1.0]},
     constrained_layout=True,
 )
@@ -103,15 +107,12 @@ place_panel_top_legend(ax0, ncol=2, title_above=True, fontsize=9.0, columnspacin
 place_panel_top_legend(ax1, ncol=2, title_above=True, fontsize=8.8, columnspacing=1.15, handlelength=1.30, handletextpad=0.45)
 
 out_dir = Path(__file__).resolve().parent
-overleaf_pdf = PAPER_DIR / "overleaf_package" / "fig4.pdf"
-export_figure(
-    fig,
-    out_dir=out_dir,
-    stem="fig4",
-    overleaf_pdf=overleaf_pdf,
-    source_csvs=[spec_csv, sybil_csv],
-    preset="ieee_journal",
-    dpi=600,
-    notes="Specialized-domain false rejection vs tiered policies and Sybil label-splitting under verified vs spoofed correlation groups.",
-)
+for tgt in (
+    out_dir / "fig4.pdf",
+    PAPER_DIR / "paper" / "fig4.pdf",
+):
+    tgt.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(tgt, format="pdf", bbox_inches=None)
+fig.savefig(out_dir / "fig4.svg", format="svg", bbox_inches=None)
 plt.close(fig)
+print("Regenerated 14_ARQA fig4.pdf (7.16 x 3.55 in)")
