@@ -1,6 +1,6 @@
 {
   "repo": "14_ARQA (assurancelab-arqa-artifact)",
-  "elapsed_seconds": 1.045,
+  "elapsed_seconds": 3.542,
   "exact_operator_witnesses": {
     "clean_joint_quorum": "PASS (Affirmative, |C+|=3)",
     "split_support_rejection": "PASS (ARQA=Indeterminate |C+|=1; PerAssertDomMaj falsely Affirmative)",

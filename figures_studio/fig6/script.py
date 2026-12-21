@@ -59,7 +59,7 @@ add_clean_lateral_callout(
     color=OI["blue"],
     side="right",
     ha="center",
-    shrinkB=5.0,
+    shrinkB=3.0,
     fontsize=9.0,
 )
 
